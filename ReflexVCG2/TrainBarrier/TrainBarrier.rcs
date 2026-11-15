@@ -1,5 +1,5 @@
 program TrainBarrier {
-	
+	clock 100;
 	input inp 0x00 0x00 24;
 	output out 0x00 0x03 32;
 	

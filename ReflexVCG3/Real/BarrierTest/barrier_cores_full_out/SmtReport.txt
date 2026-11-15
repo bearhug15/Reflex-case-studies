@@ -1,0 +1,63 @@
+SMT discharge of the verification conditions
+solver: D:\cvc5\bin\cvc5.exe
+time limit per stage: 2500 ms
+stages: definitions; base lemmas; definitions, enumerative instantiation; base lemmas, enumerative instantiation
+
+PROVED        43
+FAILS         0
+OPEN          0
+UNTRANSLATED  0
+ERROR         0
+
+Extra invariants in the proofs' unsat cores
+  A core lists hypotheses the proof cvc5 found needed: enough for that proof, not
+  necessarily minimal, and not the only proof - another might need others. Proved
+  parts with a known core: 456 of 559 (see SmtCores.txt).
+
+  invariant                            in        needed / assumed  conditions proved as goal
+  extra_states_CarController           inv            29 / 443             29       43 of 43
+  extra_states_Opening                 inv            24 / 443             24       43 of 43
+
+Barrier_VC_b4c473213d65      PROVED        recorded: definitions                          0 ms     4740 chars   16 quantifiers depth 3
+Barrier_VC_fe0666e09d7d      PROVED        recorded: definitions                          0 ms     6746 chars   16 quantifiers depth 3
+Barrier_VC_27e106a80b3f      PROVED        recorded: definitions                          0 ms     6243 chars   16 quantifiers depth 3
+Barrier_VC_8b60598ca9aa      PROVED        recorded: definitions                          0 ms     6652 chars   16 quantifiers depth 3
+Barrier_VC_559bb3426ef6      PROVED        recorded: definitions                          0 ms     6149 chars   16 quantifiers depth 3
+Barrier_VC_2f12c96576ba      PROVED        recorded: definitions                          0 ms     6123 chars   16 quantifiers depth 3
+Barrier_VC_7237fc4ef5d8      PROVED        recorded: definitions                          0 ms     6551 chars   16 quantifiers depth 3
+Barrier_VC_76ab0c5ca62b      PROVED        recorded: definitions                          0 ms     6047 chars   16 quantifiers depth 3
+Barrier_VC_9b26436874cd      PROVED        recorded: definitions                          0 ms     6218 chars   16 quantifiers depth 3
+Barrier_VC_d33e20a478ba      PROVED        definitions                                 4699 ms     6535 chars   16 quantifiers depth 3
+Barrier_VC_9660faeaadc1      PROVED        recorded: definitions                          0 ms     6393 chars   16 quantifiers depth 3
+Barrier_VC_d34daf0c8855      PROVED        recorded: definitions                          0 ms     6023 chars   16 quantifiers depth 3
+Barrier_VC_0106d587e60a      PROVED        recorded: definitions                          0 ms     5854 chars   16 quantifiers depth 3
+Barrier_VC_de15c27ace39      PROVED        recorded: definitions                          0 ms     6360 chars   16 quantifiers depth 3
+Barrier_VC_fcaf0c068026      PROVED        recorded: definitions                          0 ms     5865 chars   16 quantifiers depth 3
+Barrier_VC_30e9ba596a35      PROVED        recorded: definitions                          0 ms     5839 chars   16 quantifiers depth 3
+Barrier_VC_cd58ce691f64      PROVED        recorded: definitions                          0 ms     6259 chars   16 quantifiers depth 3
+Barrier_VC_3b34ccba6147      PROVED        recorded: definitions                          0 ms     5763 chars   16 quantifiers depth 3
+Barrier_VC_3c69cc6f0ce9      PROVED        recorded: definitions                          0 ms     5930 chars   16 quantifiers depth 3
+Barrier_VC_41ab2991d1a6      PROVED        definitions                                 6701 ms     6243 chars   16 quantifiers depth 3
+Barrier_VC_16303ff79360      PROVED        recorded: definitions                          0 ms     6105 chars   16 quantifiers depth 3
+Barrier_VC_cc35b2db2a0f      PROVED        recorded: definitions                          0 ms     5739 chars   16 quantifiers depth 3
+Barrier_VC_35e5a3e33fa6      PROVED        recorded: definitions                          0 ms     5570 chars   16 quantifiers depth 3
+Barrier_VC_f1c13150f6d3      PROVED        recorded: definitions                          0 ms     6569 chars   16 quantifiers depth 3
+Barrier_VC_93b0fa8a1a9a      PROVED        recorded: definitions                          0 ms     6066 chars   16 quantifiers depth 3
+Barrier_VC_4e1bc220c7bc      PROVED        recorded: definitions                          0 ms     6040 chars   16 quantifiers depth 3
+Barrier_VC_9e6256fe4f7d      PROVED        recorded: definitions                          0 ms     6468 chars   16 quantifiers depth 3
+Barrier_VC_67bda1b1a63d      PROVED        recorded: definitions                          0 ms     5964 chars   16 quantifiers depth 3
+Barrier_VC_cd0b9b344277      PROVED        recorded: definitions                          0 ms     6135 chars   16 quantifiers depth 3
+Barrier_VC_76e2faa237d3      PROVED        definitions                                 7852 ms     6452 chars   16 quantifiers depth 3
+Barrier_VC_1a9348abb51b      PROVED        recorded: definitions                          0 ms     6310 chars   16 quantifiers depth 3
+Barrier_VC_7d41269fe95f      PROVED        recorded: definitions                          0 ms     5940 chars   16 quantifiers depth 3
+Barrier_VC_8e968c6b2ef7      PROVED        recorded: definitions                          0 ms     5771 chars   16 quantifiers depth 3
+Barrier_VC_6ff46ba5bdb1      PROVED        recorded: definitions                          0 ms     6373 chars   16 quantifiers depth 3
+Barrier_VC_ffd7301a72e0      PROVED        recorded: definitions                          0 ms     5878 chars   16 quantifiers depth 3
+Barrier_VC_ea8b107089d2      PROVED        recorded: definitions                          0 ms     5852 chars   16 quantifiers depth 3
+Barrier_VC_3902c32222cb      PROVED        recorded: definitions                          0 ms     6272 chars   16 quantifiers depth 3
+Barrier_VC_72f5a935e375      PROVED        recorded: definitions                          0 ms     5776 chars   16 quantifiers depth 3
+Barrier_VC_ed1de69fa53d      PROVED        recorded: definitions                          0 ms     5943 chars   16 quantifiers depth 3
+Barrier_VC_ebd9ba955b03      PROVED        definitions                                 6781 ms     6256 chars   16 quantifiers depth 3
+Barrier_VC_f7bf622983e9      PROVED        recorded: definitions                          0 ms     6118 chars   16 quantifiers depth 3
+Barrier_VC_b753f71cc05e      PROVED        recorded: definitions                          0 ms     5752 chars   16 quantifiers depth 3
+Barrier_VC_fe0daef5dd93      PROVED        recorded: definitions                          0 ms     5583 chars   16 quantifiers depth 3

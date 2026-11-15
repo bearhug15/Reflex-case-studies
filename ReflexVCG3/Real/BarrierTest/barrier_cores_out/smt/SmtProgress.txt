@@ -1,0 +1,43 @@
+Barrier_VC_b4c473213d65      PROVED           2402 ms  
+Barrier_VC_559bb3426ef6      PROVED           4908 ms  
+Barrier_VC_8b60598ca9aa      PROVED           5107 ms  
+Barrier_VC_27e106a80b3f      OPEN             5967 ms  10 of 13 parts proved; open: req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_fe0666e09d7d      OPEN             6637 ms  8 of 13 parts proved; open: req_Opening_opening_0, req_Opening_open_0, req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_2f12c96576ba      OPEN             6216 ms  12 of 13 parts proved; open: extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_7237fc4ef5d8      OPEN             6715 ms  9 of 13 parts proved; open: req_Opening_open_0, req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_9b26436874cd      PROVED           4770 ms  
+Barrier_VC_76ab0c5ca62b      PROVED           5796 ms  
+Barrier_VC_d33e20a478ba      PROVED           5176 ms  
+Barrier_VC_9660faeaadc1      PROVED           4969 ms  
+Barrier_VC_d34daf0c8855      PROVED           4660 ms  
+Barrier_VC_0106d587e60a      PROVED           4168 ms  
+Barrier_VC_3b34ccba6147      PROVED           4564 ms  
+Barrier_VC_fcaf0c068026      PROVED           5853 ms  
+Barrier_VC_30e9ba596a35      PROVED           5467 ms  
+Barrier_VC_de15c27ace39      OPEN             9008 ms  9 of 13 parts proved; open: req_Opening_open_0, req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_cd58ce691f64      OPEN             6091 ms  10 of 13 parts proved; open: req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_3c69cc6f0ce9      OPEN             8497 ms  11 of 13 parts proved; open: extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_cc35b2db2a0f      PROVED           4526 ms  
+Barrier_VC_35e5a3e33fa6      PROVED           4315 ms  
+Barrier_VC_41ab2991d1a6      OPEN             5932 ms  10 of 13 parts proved; open: req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_16303ff79360      OPEN             8023 ms  11 of 13 parts proved; open: extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_f1c13150f6d3      OPEN             8602 ms  8 of 13 parts proved; open: req_Opening_opening_0, req_Opening_open_0, req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_93b0fa8a1a9a      OPEN             6095 ms  11 of 13 parts proved; open: extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_4e1bc220c7bc      OPEN             8566 ms  11 of 13 parts proved; open: extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_9e6256fe4f7d      OPEN             8715 ms  8 of 13 parts proved; open: req_Opening_opening_0, req_Opening_open_0, req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_67bda1b1a63d      PROVED           5943 ms  
+Barrier_VC_cd0b9b344277      OPEN             6290 ms  10 of 13 parts proved; open: req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_76e2faa237d3      OPEN             8735 ms  8 of 13 parts proved; open: req_Opening_opening_0, req_Opening_open_0, req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_1a9348abb51b      OPEN             6157 ms  10 of 13 parts proved; open: req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_8e968c6b2ef7      PROVED           5379 ms  
+Barrier_VC_7d41269fe95f      PROVED           5622 ms  
+Barrier_VC_ffd7301a72e0      PROVED           5742 ms  
+Barrier_VC_6ff46ba5bdb1      OPEN             6578 ms  10 of 13 parts proved; open: req_Opening_closing_0, extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_ea8b107089d2      PROVED           5290 ms  
+Barrier_VC_72f5a935e375      PROVED           4694 ms  
+Barrier_VC_3902c32222cb      OPEN             6525 ms  11 of 13 parts proved; open: extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
+Barrier_VC_b753f71cc05e      PROVED           4444 ms  
+Barrier_VC_ed1de69fa53d      PROVED           6558 ms  
+Barrier_VC_f7bf622983e9      PROVED           6705 ms  
+Barrier_VC_fe0daef5dd93      PROVED           4112 ms  
+Barrier_VC_ebd9ba955b03      OPEN             8766 ms  11 of 13 parts proved; open: extra_states_CarController, extra_states_Opening (the 16000 ms budget ran out)
