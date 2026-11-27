@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -38,7 +38,7 @@
+ 	const bool NOT_PRESSED = false;
+ 	const bool HIGH = true;
+ 	const bool LOW = false;
+-	const time EMERGENCY_stop_TIME = 0t3s;
++	const time EMERGENCY_stop_TIME = 0t4s;
+ 	const time SOUND_TIME = 0t1s;
+ 	const time WARN_LIQUID_LACK_TIMEOUT = 0t1m;
+ 

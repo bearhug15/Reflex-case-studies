@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -59,7 +59,7 @@
+ 
+         state locking {
+             if (locked == true) {
+-                filling = TURN_ON;
++                filling = !(TURN_ON);
+                 start Drum;
+                 set next state;
+             }

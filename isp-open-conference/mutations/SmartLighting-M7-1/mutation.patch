@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -3,7 +3,7 @@
+ // N identifiers distinguish new requirements from translated legacy R identifiers.
+ // previously(true) excludes the initial boundary before the first controller cycle.
+ // N1 (proposed): Дневное и приглушённое освещение взаимоисключающие.
+-//[invariant: !(dayLight && dimLight)]
++//[invariant: (!(dayLight && dimLight)) && !dayLight]
+ // N2 (proposed): Код времени суток принадлежит диапазону режимов.
+ //[invariant: timeOfDay >= NIGHT && timeOfDay <= EVENING]
+ // N3 (proposed): В ночном состоянии оба выхода освещения выключены.

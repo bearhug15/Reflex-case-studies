@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -43,7 +43,7 @@
+ 	const float PDG_MAX = 1010;
+ 	const float PDG_CC = 0.21;
+ 	const float SOC_THRESH = 0.2;
+-	const time TIMEDG_MIN = 0t1h;
++	const time TIMEDG_MIN = 0t2h;
+ 	const float PDD_DES = 0.6;
+ 	
+ 	float Pwec as (read = Pwec);

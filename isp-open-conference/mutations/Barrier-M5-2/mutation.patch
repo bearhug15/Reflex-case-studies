@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -59,6 +59,7 @@
+ 		state opening {
+ 			up = true;
+ 			down = false;
++            down = down;
+ 			if (opened) {
+ 				up = false;
+ 				red = false;

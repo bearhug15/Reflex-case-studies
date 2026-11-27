@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -55,7 +55,7 @@
+ 				} else {
+ 					if (userAtTop || userAtBottom){
+ 						if (directionSwitch == UP){
+-							up = true;
++							up = !(true);
+ 							moving = true;
+ 							direction = UP;
+ 							set state goUp;

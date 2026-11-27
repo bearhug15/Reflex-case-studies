@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -58,6 +58,7 @@
+ 		state open{
+ 			if (fridgeDoor == CLOSED){
+ 				lighting = false;
++            lighting = lighting;
+ 				set state closed;
+ 			}
+ 			timeout OPEN_DOOR_TIME_LIMIT {

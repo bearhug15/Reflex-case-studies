@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -12,6 +12,7 @@
+ //   R5  a train arriving at an open crossing starts the gate down at once
+ //
+ //[invariant: !(up && down)]
++//[invariant: !up]
+ //[invariant: !(LED_WHITE && LED_RED)]
+ //[invariant: previously(true) && on_sensor ==> LED_RED]
+ //[invariant: on_sensor ==> !up]

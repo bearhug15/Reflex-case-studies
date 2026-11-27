@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -41,6 +41,7 @@
+ 		//[invariant: !oFillBottle]
+ 		state begin {
+ 			oFillTank = TURNED_ON;
++            oFillTank = oFillTank;
+ 			oSteam = TURNED_OFF;
+ 
+ 			if (iHighLevel) {

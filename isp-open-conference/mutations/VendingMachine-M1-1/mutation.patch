@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -49,7 +49,7 @@
+ 	const int8 PAYING_OUT =4;
+ 	const int8 PRICE1 = 10;
+ 	const int8 PRICE2 = 50;
+-	const time DELIVERY_TIME_LIMIT = 0t3s; 
++	const time DELIVERY_TIME_LIMIT = 0t4s; 
+ 	
+ 	bool given;
+ 	

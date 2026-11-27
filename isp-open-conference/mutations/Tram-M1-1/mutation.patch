@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -41,7 +41,7 @@
+     const bool DETECTED = true;
+     const bool TURN_ON = true;
+     const bool TURN_OFF = false;
+-    const time CLOSING_ATTEMPTS_INTERVAL = 0t2m;
++    const time CLOSING_ATTEMPTS_INTERVAL = 0t3m;
+     const time REQ_STOP_SIGNAL_DURATION = 0t1s;
+ 
+     process Init :: node Main {

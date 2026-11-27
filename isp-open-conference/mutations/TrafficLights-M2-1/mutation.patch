@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -42,7 +42,7 @@
+ 		//[invariant: !light && time(Controller) <= T#10s]
+ 		state minimalRed {
+ 			if (button) {
+-				bpressed = true;
++				bpressed = !(true);
+ 			}
+ 			timeout minimal_red_time {
+ 				set next state;

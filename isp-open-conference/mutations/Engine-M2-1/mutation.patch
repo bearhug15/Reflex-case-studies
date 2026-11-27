@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -46,7 +46,7 @@
+ 		state turnedOff {
+ 			if (onOffButton == PRESSED){
+ 				if (liquidLevel == HIGH) {
+-					ignition = TURN_ON;
++					ignition = !(TURN_ON);
+ 					pump = TURN_ON;
+ 					sound = TURN_OFF;
+ 					start CoolingAgentController;

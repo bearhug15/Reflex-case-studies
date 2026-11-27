@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -50,6 +50,7 @@
+ 			}
+ 		}
+ 		
++        state ExperimentPause { set next state; }
+ 		state rotating {
+ 			if (pressure) {
+ 				rotation = false;

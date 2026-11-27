@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -62,7 +62,7 @@
+ 
+         state opening {
+             if (opened) {
+-                open = false;
++                open = !(false);
+                 sound = TURN_OFF;
+                 stop RequestStopController;
+                 set next state;

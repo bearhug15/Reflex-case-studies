@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -37,6 +37,7 @@
+ 		state Wait {
+ 			if (hands) {
+ 				dryer = ON;
++            dryer = dryer;
+ 				set state Work;
+ 			}
+ 		}

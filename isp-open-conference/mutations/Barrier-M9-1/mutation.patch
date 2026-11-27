@@ -1,0 +1,44 @@
+--- before.rcs
++++ after.rcs
+@@ -39,21 +39,6 @@
+ 
+ 	const time open_time = 0t10m;
+ 
+-	process CarController :: node Main {
+-		state waitingForCar {
+-			if (carInFront) {
+-				start Opening;
+-				set next state;
+-			}
+-		}
+-
+-		state waitingForCarPassing {
+-			if (!carInFront) {
+-				set state waitingForCar;
+-			}
+-		}
+-	}
+-
+ 	process Opening :: node Main {
+ 		//[invariant: !down]
+ 		state opening {
+@@ -94,4 +79,19 @@
+ 			}
+ 		}
+ 	}
++
++	process CarController :: node Main {
++		state waitingForCar {
++			if (carInFront) {
++				start Opening;
++				set next state;
++			}
++		}
++
++		state waitingForCarPassing {
++			if (!carInFront) {
++				set state waitingForCar;
++			}
++		}
++	}
+ }

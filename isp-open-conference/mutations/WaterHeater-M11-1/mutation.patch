@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -42,7 +42,7 @@
+                 start Filling;
+                 start Heating;
+                 set next state;
+-            }
++            } else { intake = !intake; }
+         }
+ 
+         state turnedOn {

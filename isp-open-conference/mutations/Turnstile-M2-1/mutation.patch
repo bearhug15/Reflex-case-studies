@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -45,7 +45,7 @@
+ 	process Controller :: node Main {
+ 		state isClosed{
+ 			if (paid){
+-				open = true;
++				open = !(true);
+ 				passed = false;
+ 				set next state;
+ 			}			

@@ -1,0 +1,76 @@
+--- before.rcs
++++ after.rcs
+@@ -4,9 +4,9 @@
+ // R1: До достижения температуры кипения крышка заблокирована; исправлено противоположное значение из черновой формулы.
+ //[invariant: previously(boilingMode) && temperature < BOILING_POINT ==> lid == LOCKED]
+ // R2: При достижении выбранной температуры поддерживающий нагрев выключается.
+-//[invariant: previously(maintainingMode) && !boilingButton && temperature >= selectedTemp ==> !heater]
++//[invariant: previously(maintainingMode) && !boilingButton && temperature >= selectedTemp ==> !heaterExperiment]
+ // R3: Нагрев включается при снижении температуры более чем на пять градусов.
+-//[invariant: previously(maintainingMode) && !boilingButton && temperature < selectedTemp - 5 ==> heater]
++//[invariant: previously(maintainingMode) && !boilingButton && temperature < selectedTemp - 5 ==> heaterExperiment]
+ // R4a: Первая кнопка выбирает TEMP1 после выполнения цикла.
+ //[invariant: previously(true) && button1 ==> selectedTemp == TEMP1]
+ // R4b: Вторая кнопка выбирает TEMP2 с учётом приоритета первой.
+@@ -14,7 +14,7 @@
+ // R4c: Третья кнопка выбирает TEMP3 с учётом приоритета первых двух.
+ //[invariant: previously(true) && !button1 && !button2 && button3 ==> selectedTemp == TEMP3]
+ // R5: После неактивного режима нагрев не включается самопроизвольно; начало кипячения требует отдельной команды.
+-//[invariant: previously(!boilingMode && !maintainingMode) ==> !heater]
++//[invariant: previously(!boilingMode && !maintainingMode) ==> !heaterExperiment]
+ // REQUIREMENTS-END
+ program Thermopot {
+ 	clock 100;
+@@ -23,7 +23,7 @@
+ 		register buttons
+ 		register boilingButton
+ 		register selectedTemp
+-		register heater
++		register heaterExperiment
+ 		register lid
+ 		register mods
+ 	}
+@@ -35,7 +35,7 @@
+ 	// Legacy hardware declaration: input boilingButton 0x00 0x00 8;
+ 	
+ 	// Legacy hardware declaration: output selectedTemp 0x00 0x01 8;
+-	// Legacy hardware declaration: output heater 0x00 0x01 8;
++	// Legacy hardware declaration: output heaterExperiment 0x00 0x01 8;
+ 	// Legacy hardware declaration: output lid 0x00 0x01 8;
+ 	// Legacy hardware declaration: output mods 0x00 0x01 8;
+ 	
+@@ -55,7 +55,7 @@
+ 	bool boilingButton as (read = boilingButton, bit = 0);
+ 	
+ 	int8 selectedTemp as (read = selectedTemp, write = selectedTemp, bit = 0);
+-	bool heater as (read = heater, write = heater, bit = 0);
++	bool heaterExperiment as (read = heaterExperiment, write = heaterExperiment, bit = 0);
+ 	bool lid as (read = lid, write = lid, bit = 0);
+ 	bool boilingMode as (read = mods, write = mods, bit = 0);
+ 	bool maintainingMode as (read = mods, write = mods, bit = 1);
+@@ -93,10 +93,10 @@
+ 		}
+ 		
+ 		state heating {
+-			heater = true;
++			heaterExperiment = true;
+ 			lid = LOCKED;
+ 			if (temperature >= BOILING_POINT){
+-				heater = false;
++				heaterExperiment = false;
+ 				lid = UNLOCKED;
+ 				boilingMode = false;
+ 				maintainingMode = true;
+@@ -111,10 +111,10 @@
+ 				set state heating;
+ 			} else {
+ 				if (temperature >= selectedTemp){
+-					heater = false;
++					heaterExperiment = false;
+ 				} else {
+ 					if (temperature < selectedTemp - 5) {
+-						heater = true;
++						heaterExperiment = true;
+ 					}
+ 				}
+ 			}

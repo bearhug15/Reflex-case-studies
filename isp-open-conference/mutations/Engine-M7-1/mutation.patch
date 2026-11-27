@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -3,7 +3,7 @@
+ // N identifiers distinguish new requirements from translated legacy R identifiers.
+ // previously(true) excludes the initial boundary before the first controller cycle.
+ // N1 (proposed): Открытый клапан охлаждения требует работающего насоса.
+-//[invariant: valve ==> pump]
++//[invariant: (valve ==> pump) && !ignition]
+ // N2 (proposed): При выключенном зажигании насос и клапан выключены.
+ //[invariant: !ignition ==> !pump && !valve]
+ // N3 (proposed): Потеря охлаждающей жидкости отключает насос и клапан не позднее следующего цикла.

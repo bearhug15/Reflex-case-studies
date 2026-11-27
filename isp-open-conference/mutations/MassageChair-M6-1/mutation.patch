@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -4,6 +4,7 @@
+ // previously(true) excludes the initial boundary before the first controller cycle.
+ // N1 (proposed): Приводы подъёма и опускания не включаются одновременно.
+ //[invariant: !(up && down)]
++//[invariant: !roller]
+ // N2 (proposed): Массаж разрешён только при включённом кресле.
+ //[invariant: roller || vibration ==> enabled]
+ // N3 (proposed): После выполнения цикла верхний концевик исключает движение вверх.

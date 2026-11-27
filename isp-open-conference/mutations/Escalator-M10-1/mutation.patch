@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -53,7 +53,7 @@
+ 				if (stuck) {
+ 					set state stuckState;
+ 				} else {
+-					if (userAtTop || userAtBottom){
++					if ((userAtBottom) || (userAtTop)){
+ 						if (directionSwitch == UP){
+ 							up = true;
+ 							moving = true;

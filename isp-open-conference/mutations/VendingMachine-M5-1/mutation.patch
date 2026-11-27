@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -71,6 +71,7 @@
+ 		state waiting {
+ 			if (credit>0){
+ 				lockChanger = true;
++            lockChanger = lockChanger;
+ 				stop PaymentAcceptance;
+ 				if (cancel){
+ 					mode = PAYING_OUT;

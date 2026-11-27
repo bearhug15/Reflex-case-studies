@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -53,6 +53,7 @@
+         state idle {
+             if (startButton == PRESSED) {
+                 lock = TURN_ON;
++            lock = lock;
+                 set next state;
+             }
+         }

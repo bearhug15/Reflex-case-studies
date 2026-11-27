@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -2,7 +2,7 @@
+ // REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
+ // Source: Escalator/requirements.TXT; Escalator/Requirements.thy R1-R5
+ // R1a: Пользователь запускает движение вверх в нормальных условиях.
+-//[invariant: previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !up && !down) && (userAtTop || userAtBottom) && directionSwitch == UP && !alarmButton && !stuck ==> up]
++//[invariant: (previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !up && !down) && (userAtTop || userAtBottom) && directionSwitch == UP && !alarmButton && !stuck ==> up) && !up]
+ // R1b: То же для движения вниз; обе стороны входа учтены по тексту требования.
+ //[invariant: previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !up && !down) && (userAtTop || userAtBottom) && directionSwitch == DOWN && !alarmButton && !stuck ==> down]
+ // R2: При отсутствии пользователей движение прекращается за DELAY, если пользователь не появился вновь.

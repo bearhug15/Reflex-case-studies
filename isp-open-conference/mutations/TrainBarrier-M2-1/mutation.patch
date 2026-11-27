@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -38,7 +38,7 @@
+ 	process Control :: node Main {
+ 		//[invariant: !up && !down && !LED_RED]
+ 		state openned {
+-			LED_WHITE = true;
++			LED_WHITE = !(true);
+ 
+ 			if (on_sensor) {
+ 				LED_WHITE = false;

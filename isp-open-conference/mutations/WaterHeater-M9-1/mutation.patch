@@ -1,0 +1,50 @@
+--- before.rcs
++++ after.rcs
+@@ -36,6 +36,23 @@
+     const bool TURNED_ON = true;
+     const bool TURNED_OFF = false;
+ 
++    process Filling :: node Main {
++        state turnedOn {
++            intake = TURNED_ON;
++            if (maxLevel) {
++                intake = TURNED_OFF;
++                set next state;
++            }
++        }
++
++        state turnedOff {
++            if (!minLevel) {
++                intake = TURNED_ON;
++                set state turnedOn;
++            }
++        }
++    }
++
+     process Controller :: node Main {
+         state turnedOff {
+             if (sswitch == TURNED_ON) {
+@@ -52,23 +69,6 @@
+                 set state turnedOff;
+                 stop Filling;
+                 stop Heating;
+-            }
+-        }
+-    }
+-
+-    process Filling :: node Main {
+-        state turnedOn {
+-            intake = TURNED_ON;
+-            if (maxLevel) {
+-                intake = TURNED_OFF;
+-                set next state;
+-            }
+-        }
+-
+-        state turnedOff {
+-            if (!minLevel) {
+-                intake = TURNED_ON;
+-                set state turnedOn;
+             }
+         }
+     }

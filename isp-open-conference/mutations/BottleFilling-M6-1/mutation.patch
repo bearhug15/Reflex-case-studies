@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -10,6 +10,7 @@
+ //   R3  no bottle is filled before the tank has been sterilised
+ //
+ //[invariant: oFillTank ==> !oSteam]
++//[invariant: !oFillTank]
+ //[invariant: !(oFillBottle && oConveyor)]
+ //[invariant: oFillBottle ==> once(in(ForceSterilization, sterilizationFor1min))]
+ program BottleFilling {

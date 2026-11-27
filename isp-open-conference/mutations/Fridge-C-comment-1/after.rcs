@@ -1,0 +1,102 @@
+// Incremental experiment: comment-only control.
+// Adapted from ReflexVCG2/Fridge/Fridge.rcs. No verification conditions generated.
+// REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
+// Source: Fridge/requirements.txt; Fridge/FridgeTheory.thy R1-R5; discrepancies in Fridge/Requirements.thy corrected
+// R1: Открытие двери включает освещение.
+//[invariant: previously(!fridgeDoor) && fridgeDoor ==> lighting]
+// R2: Закрытие двери выключает освещение.
+//[invariant: previously(fridgeDoor) && !fridgeDoor ==> !lighting]
+// R3: Сигнал подаётся за 30 секунд, если дверь не закрыта раньше.
+//[invariant: on(fridgeDoor, within(OPEN_DOOR_TIME_LIMIT, doorSignal || !fridgeDoor))]
+// R4: После открытия сигнал не подаётся раньше 30 секунд.
+//[invariant: stable(previously(!fridgeDoor) && fridgeDoor, OPEN_DOOR_TIME_LIMIT, !doorSignal)]
+// R5: Превышение максимальной температуры включает компрессор холодильника.
+//[invariant: previously(!fridgeCompressor) && fridgeTempGreaterMax ==> fridgeCompressor]
+// REQUIREMENTS-END
+program Fridge{
+	clock 100;
+	import IO {
+		register inp
+		register out
+	}
+
+	node Main { clock 100; }
+
+	// Legacy hardware declaration: input inp 0x00 0x00 8;
+	// Legacy hardware declaration: output out 0x00 0x01 8;
+	const bool OPEN = true;
+    const bool CLOSED = false;
+	const time OPEN_DOOR_TIME_LIMIT = 0t30s;
+	
+	bool fridgeTempGreaterMin as (read = inp, bit = 0);
+	bool fridgeTempGreaterMax as (read = inp, bit = 1);
+	bool freezerTempGreaterMin as (read = inp, bit = 2);
+	bool freezerTempGreaterMax as (read = inp, bit = 3);
+	bool fridgeDoor as (read = inp, bit = 4);
+	
+	bool fridgeCompressor as (read = out, write = out, bit = 0);
+	bool freezerCompressor as (read = out, write = out, bit = 1);
+	bool lighting as (read = out, write = out, bit = 2);
+	bool doorSignal as (read = out, write = out, bit = 3);
+	
+	process Init :: node Main {
+		state begin{
+			start FridgrDoorController;
+			start FridgeCompressorController;
+			start FreezerCompressorController;
+			stop;
+		}
+	}
+	
+	process FridgrDoorController :: node Main {
+		state closed{
+			if (fridgeDoor){
+				lighting = true;
+				set next state;
+			}
+		}
+		
+		state open{
+			if (fridgeDoor == CLOSED){
+				lighting = false;
+				set state closed;
+			}
+			timeout OPEN_DOOR_TIME_LIMIT {
+				doorSignal = true;
+				set next state;
+			}
+		}
+		
+		state longOpen{
+			if (fridgeDoor == CLOSED){
+				lighting = false;
+				doorSignal = false;
+				set state closed;
+			}
+		}
+	}
+	
+	process FridgeCompressorController :: node Main {
+		state checkTemp{
+			if (fridgeTempGreaterMax){
+				fridgeCompressor = true;
+			} else {
+				if (!fridgeTempGreaterMin){
+					fridgeCompressor = false;
+				}
+			}
+		}
+	}
+
+	process FreezerCompressorController :: node Main {
+		state checkTemp{
+			if (freezerTempGreaterMax){
+				freezerCompressor = true;
+			} else {
+				if (!freezerTempGreaterMin){
+					freezerCompressor = false;
+				}
+			}
+		}
+	}
+}

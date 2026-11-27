@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -60,6 +60,7 @@
+ 			}
+ 		}
+ 
++        state ExperimentPause { set next state; }
+ 		state turningOn {
+ 			if (onOffButton == NOT_PRESSED){
+ 				set next state;

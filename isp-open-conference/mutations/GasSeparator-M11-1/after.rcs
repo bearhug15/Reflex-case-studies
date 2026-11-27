@@ -1,0 +1,336 @@
+// Gas separator: fills a vessel with liquid, heats it to drive the dissolved gas out and
+// releases it, then empties the vessel - in automatic mode round and round, in manual mode
+// one stage at a time, with a safety stop and an emergency stop that empties and purges.
+//
+// Ported from GasSeparator.rcs of the earlier case study, which had no requirements; these
+// are written for it. The old ports were declared narrower than the bits read from them
+// (13 inputs for 14, 22 outputs for 24); named registers make that moot.
+//   R1  the vessel is never filled and emptied at once
+//   R2  the heater is never on while the vessel is emptied
+//   R3  while the emergency stop is watching, an emergency signal always takes it out of
+//       watching in the same cycle
+//   R4  once the emergency stop has emptied the vessel, nothing fills, heats or empties it
+//       until the purge is over, and the emergency light stays on throughout
+//
+//[invariant: !(filling && emptying)]
+//[invariant: !(heater && emptying)]
+//[invariant: previously(in(EmergencyControl, autoMode)) && in(EmergencyControl, autoMode) ==> !(EmergencyBtn || ThighAbnormally || PhighAbnormally)]
+program GasSeparator {
+	clock 100;
+
+	import IO {
+		register inp
+		register out
+	}
+
+	node Main { clock 100; }
+
+	bool AutoBtn as (read = inp, bit = 0);
+	bool ManualBtn as (read = inp, bit = 1);
+	bool SafetyStopBtn as (read = inp, bit = 2);
+	bool EmergencyBtn as (read = inp, bit = 3);
+	bool ThighAbnormally as (read = inp, bit = 4);
+	bool Thigh as (read = inp, bit = 5);
+	bool Tlow as (read = inp, bit = 6);
+	bool PhighAbnormally as (read = inp, bit = 7);
+	bool Phigh as (read = inp, bit = 8);
+	bool Plow as (read = inp, bit = 9);
+	bool Lfull as (read = inp, bit = 10);
+	bool Ldeg as (read = inp, bit = 11);
+	bool Llow as (read = inp, bit = 12);
+	bool Lempty as (read = inp, bit = 13);
+	bool filling as (read = out, write = out, bit = 0);
+	bool release as (read = out, write = out, bit = 1);
+	bool inert as (read = out, write = out, bit = 2);
+	bool purge as (read = out, write = out, bit = 3);
+	bool emptying as (read = out, write = out, bit = 4);
+	bool heater as (read = out, write = out, bit = 5);
+	bool AutoLED as (read = out, write = out, bit = 6);
+	bool ManualLED as (read = out, write = out, bit = 7);
+	bool SafetyLED as (read = out, write = out, bit = 8);
+	bool EmergencyLED as (read = out, write = out, bit = 9);
+	bool FillingLED as (read = out, write = out, bit = 10);
+	bool DegasLED as (read = out, write = out, bit = 11);
+	bool EmptyingLED as (read = out, write = out, bit = 12);
+	bool HeatingLED as (read = out, write = out, bit = 13);
+	bool GasAccumulatingLED as (read = out, write = out, bit = 14);
+	bool ReleasingLED as (read = out, write = out, bit = 15);
+	bool LfullLED as (read = out, write = out, bit = 16);
+	bool LdegLED as (read = out, write = out, bit = 17);
+	bool LlowLED as (read = out, write = out, bit = 18);
+	bool LemptyLED as (read = out, write = out, bit = 19);
+	bool ThighLED as (read = out, write = out, bit = 20);
+	bool TlowLED as (read = out, write = out, bit = 21);
+	bool PhighLED as (read = out, write = out, bit = 22);
+	bool PlowLED as (read = out, write = out, bit = 23);
+
+	const bool PRESSED = true;
+	const bool TURN_ON = true;
+	const bool TURN_OFF = false;
+	const time DEGASSING_TIMEOUT = 0t1m;
+	const time HEATING_TIMEOUT = 0t10s;
+	const time ACCUMULATING_TIMEOUT = 0t10s;
+	const time RELEASE_TIMEOUT = 0t10s;
+	const time PURGE_TIMEOUT = 0t10s;
+
+	process ButtonPressControl :: node Main {
+		state waiting {
+			EmergencyLED = TURN_OFF;
+			SafetyLED = TURN_OFF;
+
+			if (AutoBtn == PRESSED) {
+				AutoLED = TURN_ON;
+				start EmergencyControl;
+				start AutoModeControl;
+				set next state;
+			} else { filling = !filling; }
+		}
+
+		state autoMode {
+			if (ManualBtn == PRESSED) {
+				AutoLED = TURN_OFF;
+				ManualLED = true;
+				set state waitingForStageCompletion;
+			} else if (SafetyStopBtn == PRESSED) {
+				AutoLED = TURN_OFF;
+				SafetyLED = TURN_ON;
+				set state waitingForEmptying;
+			}
+		}
+
+		state waitingForEmptying {
+			if (process AutoModeControl in state inactive) {
+				purge = TURN_ON;
+				release = TURN_ON;
+				stop EmergencyControl;
+				set next state;
+			}
+		}
+
+		state purge {
+			purge = TURN_ON;
+			release = TURN_ON;
+
+			timeout PURGE_TIMEOUT {
+				purge = TURN_OFF;
+				release = TURN_OFF;
+				LfullLED = TURN_OFF;
+				LdegLED = TURN_OFF;
+				LlowLED = TURN_OFF;
+				LemptyLED = TURN_OFF;
+				ThighLED = TURN_OFF;
+				TlowLED = TURN_OFF;
+				PhighLED = TURN_OFF;
+				PlowLED = TURN_OFF;
+				set state waiting;
+			}
+		}
+
+		state waitingForStageCompletion {
+			if (process AutoModeControl in state inactive) {
+				heater = TURN_OFF;
+				release = TURN_OFF;
+				HeatingLED = TURN_OFF;
+				GasAccumulatingLED = TURN_OFF;
+				ReleasingLED = TURN_OFF;
+				AutoLED = TURN_OFF;
+				ManualLED = TURN_OFF;
+				SafetyLED = TURN_OFF;
+				stop EmergencyControl;
+				set state waiting;
+			}
+		}
+	}
+
+	process EmergencyControl :: node Main {
+		state autoMode {
+			if (EmergencyBtn == PRESSED || ThighAbnormally || PhighAbnormally) {
+				AutoLED = TURN_OFF;
+				DegasLED = TURN_OFF;
+				ManualLED = TURN_OFF;
+				SafetyLED = TURN_OFF;
+				EmergencyLED = TURN_ON;
+				EmptyingLED = TURN_ON;
+				stop ButtonPressControl;
+				stop AutoModeControl;
+				stop DegassingControl;
+				set next state;
+			}
+		}
+
+		//[invariant: EmergencyLED]
+		state emptying {
+			filling = TURN_OFF;
+			release = TURN_OFF;
+			heater = TURN_OFF;
+			HeatingLED = TURN_OFF;
+			GasAccumulatingLED = TURN_OFF;
+			ReleasingLED = TURN_OFF;
+			emptying = TURN_ON;
+			inert = TURN_ON;
+
+			if (!Llow) {
+				inert = TURN_OFF;
+
+				if (Lempty) {
+					emptying = TURN_OFF;
+					EmptyingLED = TURN_OFF;
+					set state purge;
+				}
+			}
+		}
+
+		//[invariant: EmergencyLED && !filling && !heater && !emptying]
+		state purge {
+			purge = TURN_ON;
+			release = TURN_ON;
+
+			timeout PURGE_TIMEOUT {
+				purge = TURN_OFF;
+				release = TURN_OFF;
+				LfullLED = TURN_OFF;
+				LdegLED = TURN_OFF;
+				LlowLED = TURN_OFF;
+				LemptyLED = TURN_OFF;
+				ThighLED = TURN_OFF;
+				TlowLED = TURN_OFF;
+				PhighLED = TURN_OFF;
+				PlowLED = TURN_OFF;
+				start ButtonPressControl;
+				stop;
+			}
+		}
+	}
+
+	process AutoModeControl :: node Main {
+		state filling {
+			filling = TURN_ON;
+			release = TURN_ON;
+			FillingLED = TURN_ON;
+
+			if (Lfull) {
+				filling = TURN_OFF;
+				release = TURN_OFF;
+				FillingLED = TURN_OFF;
+
+				if (!ManualLED) {
+					DegasLED = TURN_ON;
+					start DegassingControl;
+					set next state;
+				} else {
+					stop;
+				}
+			}
+		}
+
+		state degassing {
+			if (!Ldeg) {
+				DegasLED = TURN_OFF;
+				stop DegassingControl;
+
+				if (!ManualLED) {
+					set next state;
+					EmptyingLED = TURN_ON;
+				} else {
+					stop;
+				}
+			}
+
+			timeout DEGASSING_TIMEOUT {
+				DegasLED = TURN_OFF;
+				stop DegassingControl;
+
+				if (!ManualLED) {
+					set next state;
+					EmptyingLED = TURN_ON;
+				} else {
+					stop;
+				}
+			}
+		}
+
+		state emptying {
+			heater = TURN_OFF;
+			release = TURN_OFF;
+			HeatingLED = TURN_OFF;
+			GasAccumulatingLED = TURN_OFF;
+			ReleasingLED = TURN_OFF;
+			emptying = TURN_ON;
+			inert = TURN_ON;
+
+			if (!Llow) {
+				inert = TURN_OFF;
+
+				if (Lempty) {
+					emptying = TURN_OFF;
+					EmptyingLED = TURN_OFF;
+
+					if (ManualLED || SafetyLED) {
+						AutoLED = TURN_OFF;
+						stop;
+					} else {
+						filling = TURN_ON;
+						release = TURN_ON;
+						FillingLED = TURN_ON;
+						set state filling;
+					}
+				}
+			}
+		}
+	}
+
+	process DegassingControl :: node Main {
+		state heating {
+			heater = TURN_ON;
+			HeatingLED = TURN_ON;
+
+			if (Thigh || Phigh) {
+				heater = TURN_OFF;
+				HeatingLED = TURN_OFF;
+				GasAccumulatingLED = TURN_ON;
+				set next state;
+			}
+
+			timeout HEATING_TIMEOUT {
+				heater = TURN_OFF;
+				HeatingLED = TURN_OFF;
+				GasAccumulatingLED = TURN_ON;
+				set next state;
+			}
+		}
+
+		state accumulating {
+			if (Phigh) {
+				release = TURN_ON;
+				GasAccumulatingLED = TURN_OFF;
+				ReleasingLED = TURN_ON;
+				set next state;
+			}
+
+			timeout ACCUMULATING_TIMEOUT {
+				release = TURN_ON;
+				GasAccumulatingLED = TURN_OFF;
+				ReleasingLED = TURN_ON;
+				set next state;
+			}
+		}
+
+		state releasing {
+			if (!Plow) {
+				release = TURN_OFF;
+				heater = TURN_ON;
+				ReleasingLED = TURN_OFF;
+				HeatingLED = TURN_ON;
+				set state heating;
+			}
+
+			timeout RELEASE_TIMEOUT {
+				release = TURN_OFF;
+				heater = TURN_ON;
+				ReleasingLED = TURN_OFF;
+				HeatingLED = TURN_ON;
+				set state heating;
+			}
+		}
+	}
+}

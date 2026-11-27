@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -51,6 +51,7 @@
+ 		state closed{
+ 			if (fridgeDoor){
+ 				lighting = true;
++            lighting = lighting;
+ 				set next state;
+ 			}
+ 		}

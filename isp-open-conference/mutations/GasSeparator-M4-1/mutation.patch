@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -86,6 +86,7 @@
+ 			}
+ 		}
+ 
++        state ExperimentPause { set next state; }
+ 		state autoMode {
+ 			if (ManualBtn == PRESSED) {
+ 				AutoLED = TURN_OFF;

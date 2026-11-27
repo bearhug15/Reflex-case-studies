@@ -1,0 +1,149 @@
+// Adapted from ReflexVCG2/Tram/Tram.rcs. No verification conditions generated.
+// REQUIREMENTS-BEGIN: proposed requirements, not previously supplied or proved.
+// N identifiers distinguish new requirements from translated legacy R identifiers.
+// previously(true) excludes the initial boundary before the first controller cycle.
+// N1 (proposed): Команды открытия и закрытия дверей не выдаются одновременно.
+//[invariant: !(open && close)]
+// N2 (proposed): Счётчик попыток закрытия ограничен четырьмя.
+//[invariant: attempts >= 0 && attempts <= 4]
+// N3 (proposed): Аварийное состояние контроллера сопровождается аварийным выходом.
+//[invariant: in(AutoDoors, emergencyMode) ==> emergencyMode]
+// N4 (proposed): Звуковой сигнал запроса остановки длится не дольше заданного интервала.
+//[invariant: on(previously(!sound) && sound, within(REQ_STOP_SIGNAL_DURATION, !sound))]
+// REQUIREMENTS-END
+program Tram {
+    clock 100;
+	import IO {
+		register inp
+		register out
+	}
+
+	node Main { clock 100; }
+
+	// Legacy hardware declaration: input inp 0x00 0x00 6;
+	// Legacy hardware declaration: output out 0x00 0x00 4;
+
+    bool openCloseButton as (read = inp, bit = 0);
+    bool antiClamp as (read = inp, bit = 1);
+    bool opened as (read = inp, bit = 2);
+    bool closed as (read = inp, bit = 3);
+    bool normalButton as (read = inp, bit = 4);
+    bool requestStopButton as (read = inp, bit = 5);
+
+    bool open as (read = out, write = out, bit = 0);
+    bool close as (read = out, write = out, bit = 1);
+    bool emergencyMode as (read = out, write = out, bit = 2);
+    bool sound as (read = out, write = out, bit = 3);
+
+    int32 attempts;
+
+    const bool PRESSED = true;
+    const bool DETECTED = true;
+    const bool TURN_ON = true;
+    const bool TURN_OFF = false;
+    const time CLOSING_ATTEMPTS_INTERVAL = 0t3m;
+    const time REQ_STOP_SIGNAL_DURATION = 0t1s;
+
+    process Init :: node Main {
+        state init {
+            start AutoDoors;
+            start RequestStopController;
+            stop;
+        }
+    }
+
+    process AutoDoors :: node Main {
+        state closed {
+            if (openCloseButton == PRESSED) {
+                open = true;
+                set next state;
+            }
+        }
+
+        state opening {
+            if (opened) {
+                open = false;
+                sound = TURN_OFF;
+                stop RequestStopController;
+                set next state;
+            }
+        }
+
+        state open {
+            if (openCloseButton == PRESSED) {
+                attempts = 0;
+                start Closing;
+                start RequestStopController;
+                set next state;
+            }
+        }
+
+        state closing {
+            if (process Closing in state stop) {
+                set state closed;
+            } else if (process Closing in state error) {
+                attempts = attempts + 1;
+                if (attempts >= 4) {
+                    emergencyMode = true;
+                    stop Closing;
+                    set state emergencyMode;
+                } else {
+                    set next state;
+                }
+            }
+        }
+
+        state closingDelay {
+            timeout CLOSING_ATTEMPTS_INTERVAL {
+                start Closing;
+                set state closing;
+            }
+        }
+
+        state emergencyMode {
+            if (normalButton == PRESSED) {
+                emergencyMode = false;
+                set state closed;
+            }
+        }
+    }
+
+    process Closing :: node Main {
+        state closing {
+            close = true;
+
+            if (closed) {
+                close = false;
+                stop;
+            } else if (antiClamp == DETECTED) {
+                close = false;
+                set next state;
+            }
+        }
+
+        state opening {
+            if (opened) {
+                open = false;
+                error;
+            } else {
+                open = true;
+            }
+        }
+    }
+
+    process RequestStopController :: node Main {
+        state waiting {
+            if (requestStopButton == PRESSED) {
+                sound = TURN_ON;
+                set next state;
+            }
+        }
+
+        state signal {
+            timeout REQ_STOP_SIGNAL_DURATION {
+                sound = TURN_OFF;
+                set state waiting;
+            }
+        }
+    }
+}

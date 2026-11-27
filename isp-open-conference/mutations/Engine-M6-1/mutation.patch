@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -4,6 +4,7 @@
+ // previously(true) excludes the initial boundary before the first controller cycle.
+ // N1 (proposed): Открытый клапан охлаждения требует работающего насоса.
+ //[invariant: valve ==> pump]
++//[invariant: !ignition]
+ // N2 (proposed): При выключенном зажигании насос и клапан выключены.
+ //[invariant: !ignition ==> !pump && !valve]
+ // N3 (proposed): Потеря охлаждающей жидкости отключает насос и клапан не позднее следующего цикла.

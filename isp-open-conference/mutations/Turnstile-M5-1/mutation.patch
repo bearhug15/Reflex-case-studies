@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -46,6 +46,7 @@
+ 		state isClosed{
+ 			if (paid){
+ 				open = true;
++            open = open;
+ 				passed = false;
+ 				set next state;
+ 			}			

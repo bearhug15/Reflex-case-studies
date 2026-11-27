@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -58,6 +58,7 @@
+         state turningOn {
+             if (onOff != PRESSED){
+                 enabled = true;
++            enabled = enabled;
+                 start Roller;
+                 start Vibration;
+                 start BackMovement;

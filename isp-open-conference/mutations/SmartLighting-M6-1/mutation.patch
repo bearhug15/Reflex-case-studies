@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -4,6 +4,7 @@
+ // previously(true) excludes the initial boundary before the first controller cycle.
+ // N1 (proposed): Дневное и приглушённое освещение взаимоисключающие.
+ //[invariant: !(dayLight && dimLight)]
++//[invariant: !dayLight]
+ // N2 (proposed): Код времени суток принадлежит диапазону режимов.
+ //[invariant: timeOfDay >= NIGHT && timeOfDay <= EVENING]
+ // N3 (proposed): В ночном состоянии оба выхода освещения выключены.

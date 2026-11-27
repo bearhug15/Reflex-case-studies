@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -2,7 +2,7 @@
+ // REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
+ // Source: Fridge/requirements.txt; Fridge/FridgeTheory.thy R1-R5; discrepancies in Fridge/Requirements.thy corrected
+ // R1: Открытие двери включает освещение.
+-//[invariant: previously(!fridgeDoor) && fridgeDoor ==> lighting]
++//[invariant: (previously(!fridgeDoor) && fridgeDoor ==> lighting) && !fridgeCompressor]
+ // R2: Закрытие двери выключает освещение.
+ //[invariant: previously(fridgeDoor) && !fridgeDoor ==> !lighting]
+ // R3: Сигнал подаётся за 30 секунд, если дверь не закрыта раньше.

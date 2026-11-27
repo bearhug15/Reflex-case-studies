@@ -1,0 +1,82 @@
+--- before.rcs
++++ after.rcs
+@@ -2,19 +2,19 @@
+ // REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
+ // Source: Escalator/requirements.TXT; Escalator/Requirements.thy R1-R5
+ // R1a: Пользователь запускает движение вверх в нормальных условиях.
+-//[invariant: previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !up && !down) && (userAtTop || userAtBottom) && directionSwitch == UP && !alarmButton && !stuck ==> up]
++//[invariant: previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !upExperiment && !down) && (userAtTop || userAtBottom) && directionSwitch == UP && !alarmButton && !stuck ==> upExperiment]
+ // R1b: То же для движения вниз; обе стороны входа учтены по тексту требования.
+-//[invariant: previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !up && !down) && (userAtTop || userAtBottom) && directionSwitch == DOWN && !alarmButton && !stuck ==> down]
++//[invariant: previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !upExperiment && !down) && (userAtTop || userAtBottom) && directionSwitch == DOWN && !alarmButton && !stuck ==> down]
+ // R2: При отсутствии пользователей движение прекращается за DELAY, если пользователь не появился вновь.
+-//[invariant: on(previously(up || down) && !userAtTop && !userAtBottom, within(DELAY, (!up && !down) || userAtTop || userAtBottom))]
++//[invariant: on(previously(upExperiment || down) && !userAtTop && !userAtBottom, within(DELAY, (!upExperiment && !down) || userAtTop || userAtBottom))]
+ // R3a: Продолжение движения вверх при пользователях без аварии или застревания.
+-//[invariant: previously(up && !alarmButton && !stuck) && (userAtTop || userAtBottom) && !alarmButton && !stuck ==> up]
++//[invariant: previously(upExperiment && !alarmButton && !stuck) && (userAtTop || userAtBottom) && !alarmButton && !stuck ==> upExperiment]
+ // R3b: То же для движения вниз.
+ //[invariant: previously(down && !alarmButton && !stuck) && (userAtTop || userAtBottom) && !alarmButton && !stuck ==> down]
+ // R4: При застревании движение прекращается и остаётся выключенным минимум SUSPENSION_TIME согласно тексту.
+-//[invariant: stable(previously(up || down) && stuck, SUSPENSION_TIME, !up && !down)]
++//[invariant: stable(previously(upExperiment || down) && stuck, SUSPENSION_TIME, !upExperiment && !down)]
+ // R5: Тревожная кнопка останавливает движение не позднее 0.2 секунды по тексту требования.
+-//[invariant: on(alarmButton, within(T#200ms, !up && !down))]
++//[invariant: on(alarmButton, within(T#200ms, !upExperiment && !down))]
+ // REQUIREMENTS-END
+ program Escalator{
+ 	clock 100;
+@@ -34,7 +34,7 @@
+ 	bool alarmButton as (read = inp, bit = 3);
+ 	bool stuck as (read = inp, bit = 4);
+ 	
+-	bool up as (read = out, write = out, bit = 0);
++	bool upExperiment as (read = out, write = out, bit = 0);
+ 	bool down as (read = out, write = out, bit = 1);
+ 	
+ 	const bool UP = true;
+@@ -55,7 +55,7 @@
+ 				} else {
+ 					if (userAtTop || userAtBottom){
+ 						if (directionSwitch == UP){
+-							up = true;
++							upExperiment = true;
+ 							moving = true;
+ 							direction = UP;
+ 							set state goUp;
+@@ -85,7 +85,7 @@
+ 				}
+ 			}
+ 			timeout DELAY{
+-				up = false;
++				upExperiment = false;
+ 				moving = false;
+ 				direction = directionSwitch;
+ 				set state motionless;
+@@ -113,7 +113,7 @@
+ 		}
+ 		
+ 		state stuckState{
+-			up = false;
++			upExperiment = false;
+ 			down = false;
+ 			if (alarmButton){
+ 				set state emergency;
+@@ -125,7 +125,7 @@
+ 			timeout SUSPENSION_TIME{
+ 				if (moving){
+ 					if (direction == UP){
+-						up = true;
++						upExperiment = true;
+ 						set state goUp;
+ 					} else {
+ 						down = true;
+@@ -138,7 +138,7 @@
+ 		}
+ 		
+ 		state emergency{
+-			up = false;
++			upExperiment = false;
+ 			down = false;
+ 		}
+ 	}

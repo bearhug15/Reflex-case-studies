@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -43,6 +43,7 @@
+ 		state minimalRed {
+ 			if (button) {
+ 				bpressed = true;
++            bpressed = bpressed;
+ 			}
+ 			timeout minimal_red_time {
+ 				set next state;

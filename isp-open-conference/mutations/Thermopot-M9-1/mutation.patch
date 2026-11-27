@@ -1,0 +1,32 @@
+--- before.rcs
++++ after.rcs
+@@ -60,14 +60,6 @@
+ 	bool boilingMode as (read = mods, write = mods, bit = 0);
+ 	bool maintainingMode as (read = mods, write = mods, bit = 1);
+ 	
+-	process Init :: node Main {
+-		state begin {
+-			start TempSelection;
+-			start HeaterController;
+-			stop;
+-		}
+-	}
+-	
+ 	process TempSelection :: node Main {
+ 		state tempSelection {
+ 			if (button1 == PRESSED){
+@@ -81,6 +73,14 @@
+ 					}
+ 				}
+ 			}
++		}
++	}
++	
++	process Init :: node Main {
++		state begin {
++			start TempSelection;
++			start HeaterController;
++			stop;
+ 		}
+ 	}
+ 	

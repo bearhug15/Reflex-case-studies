@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -49,6 +49,7 @@
+ 			}
+ 		}
+ 
++        state ExperimentPause { set next state; }
+ 		//[invariant: !light]
+ 		state redAfterMinimalRed {
+ 			if (bpressed || button) {

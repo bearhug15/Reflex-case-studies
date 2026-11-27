@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -36,7 +36,7 @@
+ 	const int8 MORNING_LIGHTING = 2;
+ 	const int8 DAY = 3;
+ 	const int8 EVENING = 4;
+-	const time LIGHTING_TIME = 0t5m;
++	const time LIGHTING_TIME = 0t6m;
+ 	const time MORNING_LIGHTING_TIME = 0t30m;
+ 
+ 	bool turnedOn;

@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -47,6 +47,7 @@
+ 			if (hands) reset timer;
+ 			timeout (TIMEOUT) {
+ 				dryer = OFF;
++            dryer = dryer;
+ 				set state Wait;
+ 			}
+ 		}

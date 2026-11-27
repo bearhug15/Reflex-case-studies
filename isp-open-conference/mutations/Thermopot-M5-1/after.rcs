@@ -1,0 +1,125 @@
+// Adapted from ReflexVCG2/Thermopot/Thermopot.rcs. No verification conditions generated.
+// REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
+// Source: Thermopot/ThermopotTheory.thy: commented R1-R5 and Russian requirements
+// R1: До достижения температуры кипения крышка заблокирована; исправлено противоположное значение из черновой формулы.
+//[invariant: previously(boilingMode) && temperature < BOILING_POINT ==> lid == LOCKED]
+// R2: При достижении выбранной температуры поддерживающий нагрев выключается.
+//[invariant: previously(maintainingMode) && !boilingButton && temperature >= selectedTemp ==> !heater]
+// R3: Нагрев включается при снижении температуры более чем на пять градусов.
+//[invariant: previously(maintainingMode) && !boilingButton && temperature < selectedTemp - 5 ==> heater]
+// R4a: Первая кнопка выбирает TEMP1 после выполнения цикла.
+//[invariant: previously(true) && button1 ==> selectedTemp == TEMP1]
+// R4b: Вторая кнопка выбирает TEMP2 с учётом приоритета первой.
+//[invariant: previously(true) && !button1 && button2 ==> selectedTemp == TEMP2]
+// R4c: Третья кнопка выбирает TEMP3 с учётом приоритета первых двух.
+//[invariant: previously(true) && !button1 && !button2 && button3 ==> selectedTemp == TEMP3]
+// R5: После неактивного режима нагрев не включается самопроизвольно; начало кипячения требует отдельной команды.
+//[invariant: previously(!boilingMode && !maintainingMode) ==> !heater]
+// REQUIREMENTS-END
+program Thermopot {
+	clock 100;
+	import IO {
+		register temperature
+		register buttons
+		register boilingButton
+		register selectedTemp
+		register heater
+		register lid
+		register mods
+	}
+
+	node Main { clock 100; }
+
+	// Legacy hardware declaration: input temperature 0x00 0x00 8;
+	// Legacy hardware declaration: input buttons 0x00 0x00 8;
+	// Legacy hardware declaration: input boilingButton 0x00 0x00 8;
+	
+	// Legacy hardware declaration: output selectedTemp 0x00 0x01 8;
+	// Legacy hardware declaration: output heater 0x00 0x01 8;
+	// Legacy hardware declaration: output lid 0x00 0x01 8;
+	// Legacy hardware declaration: output mods 0x00 0x01 8;
+	
+	const bool LOCKED = true;
+	const bool UNLOCKED = false;
+	const bool PRESSED = true;
+	
+	const int8 BOILING_POINT = 100;
+	const int8 TEMP1 = 98;
+	const int8 TEMP2 = 85;
+	const int8 TEMP3 = 60;
+	
+	int8 temperature as (read = temperature, bit = 0);
+	bool button1 as (read = buttons, bit = 1);
+	bool button2 as (read = buttons, bit = 2);
+	bool button3 as (read = buttons, bit = 3);
+	bool boilingButton as (read = boilingButton, bit = 0);
+	
+	int8 selectedTemp as (read = selectedTemp, write = selectedTemp, bit = 0);
+	bool heater as (read = heater, write = heater, bit = 0);
+	bool lid as (read = lid, write = lid, bit = 0);
+	bool boilingMode as (read = mods, write = mods, bit = 0);
+	bool maintainingMode as (read = mods, write = mods, bit = 1);
+	
+	process Init :: node Main {
+		state begin {
+			start TempSelection;
+			start HeaterController;
+			stop;
+		}
+	}
+	
+	process TempSelection :: node Main {
+		state tempSelection {
+			if (button1 == PRESSED){
+				selectedTemp = TEMP1;
+			} else {
+				if (button2 == PRESSED){
+					selectedTemp = TEMP2;
+				} else {
+					if (button3 == PRESSED){
+						selectedTemp = TEMP3;
+					}
+				}
+			}
+		}
+	}
+	
+	process HeaterController :: node Main {
+		state begin {
+			if (boilingButton == PRESSED){
+				boilingMode = true;
+            boilingMode = boilingMode;
+				set next state;
+			}
+		}
+		
+		state heating {
+			heater = true;
+			lid = LOCKED;
+			if (temperature >= BOILING_POINT){
+				heater = false;
+				lid = UNLOCKED;
+				boilingMode = false;
+				maintainingMode = true;
+				set next state;
+			}
+		}
+		
+		state maintaining {
+			if (boilingButton==PRESSED){
+				maintainingMode = false;
+				boilingMode = true;
+				set state heating;
+			} else {
+				if (temperature >= selectedTemp){
+					heater = false;
+				} else {
+					if (temperature < selectedTemp - 5) {
+						heater = true;
+					}
+				}
+			}
+		}
+	}
+	
+}

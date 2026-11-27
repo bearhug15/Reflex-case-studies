@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -41,7 +41,7 @@
+ 		state motionless{
+ 			if (user) {
+ 				if (pressure) {
+-					brake = true;
++					brake = !(true);
+ 					set state suspended;
+ 				} else {
+ 					rotation = true;

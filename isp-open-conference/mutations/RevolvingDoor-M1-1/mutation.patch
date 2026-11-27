@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -14,7 +14,7 @@
+ 	// Legacy hardware declaration: input pressure 0x00 0x00 8;
+ 	// Legacy hardware declaration: output rotation 0x00 0x01 8;
+ 	// Legacy hardware declaration: output brake 0x00 0x01 8;
+-	const time SUSPENSION_TIME = 0t1s;
++	const time SUSPENSION_TIME = 0t2s;
+ 	const time DELAY = 0t1s;
+ 	
+ 	// REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.

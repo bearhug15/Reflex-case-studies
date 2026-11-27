@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -55,6 +55,7 @@
+             }
+         }
+     
++        state ExperimentPause { set next state; }
+         state turningOn {
+             if (onOff != PRESSED){
+                 enabled = true;

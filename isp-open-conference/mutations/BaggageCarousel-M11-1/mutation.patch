@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -45,7 +45,7 @@
+ 			if (startButton == PRESSED && weight == LOW && stuck == NOT_DETECTED) {
+ 				engine = TURN_ON;
+ 				set next state;
+-			}
++			} else { engine = !engine; }
+ 		}
+ 
+ 		//[invariant: engine]

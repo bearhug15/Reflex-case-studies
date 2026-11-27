@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -47,6 +47,7 @@
+ 			}
+ 		}
+ 
++        state ExperimentPause { set next state; }
+ 		state waitingForCarPassing {
+ 			if (!carInFront) {
+ 				set state waitingForCar;

@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -3,6 +3,7 @@
+ // Source: Thermopot/ThermopotTheory.thy: commented R1-R5 and Russian requirements
+ // R1: До достижения температуры кипения крышка заблокирована; исправлено противоположное значение из черновой формулы.
+ //[invariant: previously(boilingMode) && temperature < BOILING_POINT ==> lid == LOCKED]
++//[invariant: !heater]
+ // R2: При достижении выбранной температуры поддерживающий нагрев выключается.
+ //[invariant: previously(maintainingMode) && !boilingButton && temperature >= selectedTemp ==> !heater]
+ // R3: Нагрев включается при снижении температуры более чем на пять градусов.

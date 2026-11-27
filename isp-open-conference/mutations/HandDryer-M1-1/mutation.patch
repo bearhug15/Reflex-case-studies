@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -30,7 +30,7 @@
+ 
+ 	const bool ON = true;
+ 	const bool OFF = false;
+-	const time TIMEOUT = 0t2s;
++	const time TIMEOUT = 0t3s;
+ 
+ 	process Dryer :: node Main {
+ 		//[invariant: !dryer]

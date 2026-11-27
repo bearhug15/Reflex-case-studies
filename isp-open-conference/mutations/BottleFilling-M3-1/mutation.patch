@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -40,6 +40,7 @@
+ 	process Initialization :: node Main {
+ 		//[invariant: !oFillBottle]
+ 		state begin {
++            start MainLoop;
+ 			oFillTank = TURNED_ON;
+ 			oSteam = TURNED_OFF;
+ 

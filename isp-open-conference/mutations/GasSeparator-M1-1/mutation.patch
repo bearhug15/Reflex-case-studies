@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -67,7 +67,7 @@
+ 	const bool PRESSED = true;
+ 	const bool TURN_ON = true;
+ 	const bool TURN_OFF = false;
+-	const time DEGASSING_TIMEOUT = 0t1m;
++	const time DEGASSING_TIMEOUT = 0t2m;
+ 	const time HEATING_TIMEOUT = 0t10s;
+ 	const time ACCUMULATING_TIMEOUT = 0t10s;
+ 	const time RELEASE_TIMEOUT = 0t10s;

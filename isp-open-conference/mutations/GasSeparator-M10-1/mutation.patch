@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -144,7 +144,7 @@
+ 
+ 	process EmergencyControl :: node Main {
+ 		state autoMode {
+-			if (EmergencyBtn == PRESSED || ThighAbnormally || PhighAbnormally) {
++			if ((ThighAbnormally || PhighAbnormally) || (EmergencyBtn == PRESSED)) {
+ 				AutoLED = TURN_OFF;
+ 				DegasLED = TURN_OFF;
+ 				ManualLED = TURN_OFF;

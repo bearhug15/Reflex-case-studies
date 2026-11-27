@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -75,6 +75,7 @@
+ 
+ 	process ButtonPressControl :: node Main {
+ 		state waiting {
++            start DegassingControl;
+ 			EmergencyLED = TURN_OFF;
+ 			SafetyLED = TURN_OFF;
+ 

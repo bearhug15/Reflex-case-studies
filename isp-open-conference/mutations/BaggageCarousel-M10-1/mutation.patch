@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -53,7 +53,7 @@
+ 		state turnedOn {
+ 			if (pSensor == DETECTED)
+ 				reset timer;
+-			if (weight == HIGH || stuck == DETECTED) {
++			if ((stuck == DETECTED) || (weight == HIGH)) {
+ 				engine = TURN_OFF;
+ 				set state turnedOff;
+ 			}

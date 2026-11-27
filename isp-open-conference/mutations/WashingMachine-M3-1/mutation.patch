@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -51,6 +51,7 @@
+ 
+     process Washing :: node Main {
+         state idle {
++            start Drum;
+             if (startButton == PRESSED) {
+                 lock = TURN_ON;
+                 set next state;

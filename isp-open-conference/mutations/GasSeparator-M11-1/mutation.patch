@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -83,7 +83,7 @@
+ 				start EmergencyControl;
+ 				start AutoModeControl;
+ 				set next state;
+-			}
++			} else { filling = !filling; }
+ 		}
+ 
+ 		state autoMode {

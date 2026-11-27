@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -52,7 +52,7 @@
+ 			if (fridgeDoor){
+ 				lighting = true;
+ 				set next state;
+-			}
++			} else { fridgeCompressor = !fridgeCompressor; }
+ 		}
+ 		
+ 		state open{

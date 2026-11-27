@@ -1,0 +1,102 @@
+// Adapted from ReflexVCG2/Turnstile/Turnstile.rcs. No verification conditions generated.
+// REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
+// Source: Turnstile/requirements.TXT, R1-R7
+// R1: После сигнала прохода команда открытия снимается не позднее чем через секунду.
+//[invariant: on(PdOut, within(T#1s, !open))]
+// R2: Закрытый турникет без оплаты не открывается.
+//[invariant: previously(!open) && !paid ==> !open]
+// R3: Появление сигнала оплаты формирует команду открытия.
+//[invariant: previously(!paid) && paid ==> open]
+// R4: Непрерывная команда открытия ограничена десятью секундами.
+//[invariant: on(previously(!open) && open, within(T#10s, !open))]
+// R5: Команда открытия сохраняется минимум одну секунду.
+//[invariant: stable(previously(!open) && open, T#1s, open)]
+// R6: После цикла индикатор входа отражает сигнал открытого турникета.
+//[invariant: previously(true) ==> (enter == opened)]
+// R7: После снятия разрешения входа подаётся сигнал разблокировки монетоприёмника.
+//[invariant: previously(enter) && !enter ==> rst]
+// REQUIREMENTS-END
+program Turnsile{
+	clock 100; 
+	bool passed;
+	import IO {
+		register inp
+		register out
+	}
+
+	node Main { clock 100; }
+
+	// Legacy hardware declaration: input inp 0x00 0x00 24;
+	// Legacy hardware declaration: output out 0x00 0x03 24;
+	bool PdOut as (read = inp, bit = 0);
+	bool paid as (read = inp, bit = 1);
+	bool opened as (read = inp, bit = 2);
+	bool open as (read = out, write = out, bit = 0);
+	bool rst as (read = out, write = out, bit = 1);
+	bool enter as (read = out, write = out, bit = 2);
+	
+	process Init :: node Main {
+		state init {
+			start Controller;
+			start EntranceController;
+			stop;
+		}
+	}
+	process Controller :: node Main {
+		state isClosed{
+			if (paid){
+				open = !(true);
+				passed = false;
+				set next state;
+			}			
+		}
+		state minimalOpened{
+			if (PdOut){
+				passed = true;
+			}
+			
+			timeout 0t1s{
+				if (passed) {
+					open = false;
+					set state isClosed;
+				} else {
+					set next state;
+				}
+			}
+		}
+		state isOpened{
+			if (PdOut){
+				open = false;
+				set state isClosed;
+			}
+			timeout 0t9s{
+				open = false;
+				set state isClosed;
+			}
+		}
+	}
+	process EntranceController :: node Main {
+		state isClosed{
+			if (opened){
+				enter = true;
+				set next state;
+			}
+		}
+		state isOpened{
+			if (!opened){
+				enter = false;
+				rst = true;
+				start Unlocker;
+				set state isClosed;
+			}
+		}
+	}
+	process Unlocker :: node Main {
+		state unlock{
+			timeout 0t1s{
+				rst = false;
+				stop;
+			}
+		}
+	}
+}

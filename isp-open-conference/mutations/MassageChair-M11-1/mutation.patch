@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -62,7 +62,7 @@
+                 start Vibration;
+                 start BackMovement;
+                 set next state;
+-            }
++            } else { roller = !roller; }
+         }
+         
+         state turnedOn {

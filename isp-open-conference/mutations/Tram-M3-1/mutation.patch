@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -46,6 +46,7 @@
+ 
+     process Init :: node Main {
+         state init {
++            start Closing;
+             start AutoDoors;
+             start RequestStopController;
+             stop;

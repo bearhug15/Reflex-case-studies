@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -52,6 +52,7 @@
+ 		state noMovement{
+ 			if (motion && light == LOW){
+ 				turnedOn = true;
++            turnedOn = turnedOn;
+ 				set next state;
+ 			}
+ 		}

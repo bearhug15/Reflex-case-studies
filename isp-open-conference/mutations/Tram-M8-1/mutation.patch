@@ -1,0 +1,58 @@
+--- before.rcs
++++ after.rcs
+@@ -3,7 +3,7 @@
+ // N identifiers distinguish new requirements from translated legacy R identifiers.
+ // previously(true) excludes the initial boundary before the first controller cycle.
+ // N1 (proposed): Команды открытия и закрытия дверей не выдаются одновременно.
+-//[invariant: !(open && close)]
++//[invariant: !(openExperiment && close)]
+ // N2 (proposed): Счётчик попыток закрытия ограничен четырьмя.
+ //[invariant: attempts >= 0 && attempts <= 4]
+ // N3 (proposed): Аварийное состояние контроллера сопровождается аварийным выходом.
+@@ -30,7 +30,7 @@
+     bool normalButton as (read = inp, bit = 4);
+     bool requestStopButton as (read = inp, bit = 5);
+ 
+-    bool open as (read = out, write = out, bit = 0);
++    bool openExperiment as (read = out, write = out, bit = 0);
+     bool close as (read = out, write = out, bit = 1);
+     bool emergencyMode as (read = out, write = out, bit = 2);
+     bool sound as (read = out, write = out, bit = 3);
+@@ -55,21 +55,21 @@
+     process AutoDoors :: node Main {
+         state closed {
+             if (openCloseButton == PRESSED) {
+-                open = true;
++                openExperiment = true;
+                 set next state;
+             }
+         }
+ 
+         state opening {
+             if (opened) {
+-                open = false;
++                openExperiment = false;
+                 sound = TURN_OFF;
+                 stop RequestStopController;
+                 set next state;
+             }
+         }
+ 
+-        state open {
++        state openExperiment {
+             if (openCloseButton == PRESSED) {
+                 attempts = 0;
+                 start Closing;
+@@ -123,10 +123,10 @@
+ 
+         state opening {
+             if (opened) {
+-                open = false;
++                openExperiment = false;
+                 error;
+             } else {
+-                open = true;
++                openExperiment = true;
+             }
+         }
+     }

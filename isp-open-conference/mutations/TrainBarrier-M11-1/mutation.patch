@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -45,7 +45,7 @@
+ 				LED_RED = true;
+ 				down = true;
+ 				set state closing;
+-			}
++			} else { up = !up; }
+ 		}
+ 
+ 		//[invariant: !up && down && !LED_WHITE && LED_RED]

@@ -1,0 +1,59 @@
+--- before.rcs
++++ after.rcs
+@@ -3,13 +3,13 @@
+ // N identifiers distinguish new requirements from translated legacy R identifiers.
+ // previously(true) excludes the initial boundary before the first controller cycle.
+ // N1 (proposed): Направления вращения барабана взаимоисключающие.
+-//[invariant: !(left && right)]
++//[invariant: !(leftExperiment && right)]
+ // N2 (proposed): Вращение, стирка и нагрев требуют команды блокировки двери.
+-//[invariant: left || right || washing || heater ==> lock]
++//[invariant: leftExperiment || right || washing || heater ==> lock]
+ // N3 (proposed): Во время стирки подача воды выключена.
+ //[invariant: washing ==> !filling]
+ // N4 (proposed): В ожидании выключены вращение, нагрев, слив и признак стирки.
+-//[invariant: in(Washing, idle) ==> !left && !right && !heater && !drain && !washing]
++//[invariant: in(Washing, idle) ==> !leftExperiment && !right && !heater && !drain && !washing]
+ // N5 (proposed): Цикл стирки ограничен WASHING_TIME.
+ //[invariant: on(previously(!washing) && washing, within(WASHING_TIME, !washing))]
+ // REQUIREMENTS-END
+@@ -32,7 +32,7 @@
+     int32 temp as (read = inp, bit = 4);
+     int32 freq as (read = inp, bit = 5);
+ 
+-    bool left as (read = out, write = out, bit = 0);
++    bool leftExperiment as (read = out, write = out, bit = 0);
+     bool right as (read = out, write = out, bit = 1);
+     bool filling as (read = out, write = out, bit = 2);
+     bool drain as (read = out, write = out, bit = 3);
+@@ -92,7 +92,7 @@
+             if (waterPresence == false) {
+                 drain = TURN_OFF;
+                 lock = TURN_OFF;
+-                left = TURN_OFF;
++                leftExperiment = TURN_OFF;
+                 right = TURN_OFF;
+                 stop Drum;
+                 set state idle;
+@@ -102,10 +102,10 @@
+ 
+     process Drum :: node Main {
+         state leftRotation {
+-            left = TURN_ON;
++            leftExperiment = TURN_ON;
+ 
+             timeout DIRECTION_CHANGE_PERIOD {
+-                left = TURN_OFF;
++                leftExperiment = TURN_OFF;
+                 set next state;
+             }
+         }
+@@ -126,7 +126,7 @@
+ 
+         state rightToLeft {
+             if (freq == 0) {
+-                left = TURN_ON;
++                leftExperiment = TURN_ON;
+                 set state leftRotation;
+             }
+         }

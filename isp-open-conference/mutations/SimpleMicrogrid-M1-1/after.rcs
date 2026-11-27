@@ -1,0 +1,136 @@
+// Adapted from ReflexVCG2/SimpleMicrogrid/SimpleMicrogrid.rcs. No verification conditions generated.
+// REQUIREMENTS-BEGIN: proposed requirements, not previously supplied or proved.
+// N identifiers distinguish new requirements from translated legacy R identifiers.
+// previously(true) excludes the initial boundary before the first controller cycle.
+// N1 (proposed): Мощность зарядки находится в допустимом диапазоне.
+//[invariant: PRAESchg >= 0 && PRAESchg <= PRAES_MAX]
+// N2 (proposed): Мощность разрядки находится в допустимом диапазоне.
+//[invariant: PRAESdschg >= 0 && PRAESdschg <= PRAES_MAX]
+// N3 (proposed): Накопитель не должен одновременно заряжаться и разряжаться.
+//[invariant: !(PRAESchg > 0 && PRAESdschg > 0)]
+// N4 (proposed): При недостаточном заряде и отсутствии избытка ветровой мощности разрядка запрещена.
+//[invariant: previously(true) && Pwec <= Pl && SOC <= SOC_THRESH ==> PRAESdschg == 0]
+// REQUIREMENTS-END
+program Microgrid{
+	clock 100;
+	import IO {
+		register Pwec
+		register Pl
+		register SOC
+		register CycleCh
+		register Pdg
+		register Pwec_curt
+		register RAESch
+		register RAESdisch
+		register Ptes
+	}
+
+	node Main { clock 100; }
+
+	// Legacy hardware declaration: input Pwec 0x00 0x00 32;
+	// Legacy hardware declaration: input Pl 0x00 0x04 32;
+	// Legacy hardware declaration: input SOC 0x00 0x08 32;
+	// Legacy hardware declaration: input CycleCh 0x00 0x12 32;
+	
+	// Legacy hardware declaration: output Pdg 0x00 0x016 32;
+	// Legacy hardware declaration: output Pwec_curt 0x00 0x20 32;
+	// Legacy hardware declaration: output RAESch 0x00 0x24 32;
+	// Legacy hardware declaration: output RAESdisch 0x00 0x28 32;
+	// Legacy hardware declaration: output Ptes 0x00 0x32 32;
+	
+	const float PRAES_MIN = 250;
+	const float PRAES_MAX = 550;
+	const float PDG_MAX = 1010;
+	const float PDG_CC = 0.21;
+	const float SOC_THRESH = 0.2;
+	const time TIMEDG_MIN = 0t2h;
+	const float PDD_DES = 0.6;
+	
+	float Pwec as (read = Pwec);
+	float Pl as (read = Pl);
+	float SOC as (read = SOC);
+	bool CycleCh as (read = CycleCh);
+	
+	float Pdg as (read = Pdg, write = Pdg);
+	float Pwec_curt as (read = Pwec_curt, write = Pwec_curt);
+	float PRAESchg as (read = RAESch, write = RAESch);
+	float PRAESdschg as (read = RAESdisch, write = RAESdisch);
+	float Ptes as (read = Ptes, write = Ptes);
+	
+	bool dshcg_gen = false;
+	
+	process MainController :: node Main {
+		state control{
+			if (Pwec > Pl){
+				stop RAESdischarging;
+				PRAESdschg=0;
+				start RAEScharging;
+			}else{
+				stop RAEScharging;
+				PRAESchg=0;
+				if (SOC > SOC_THRESH){
+					start RAESdischarging;
+				} else{
+					PRAESdschg = 0;
+					stop RAESdischarging;
+					if (process GeneratorWork in state stop){
+						start GeneratorWork;
+					}
+				}
+			}
+		}
+	}
+	
+	process RAEScharging :: node Main {
+		state control{
+			if (SOC < 1 && Pwec - Pl > PRAES_MIN){
+				if (Pwec - Pl < PRAES_MAX){
+					PRAESchg = Pwec - Pl;
+				}else{
+					PRAESchg = PRAES_MAX;
+					Pwec_curt = Pwec - Pl - PRAES_MAX;
+				}
+			}else{
+				PRAESchg=0;
+				Pwec_curt = Pwec - Pl;
+			}
+		}
+	}
+	
+	process RAESdischarging :: node Main {
+		state control{
+			if (Pl - Pwec > PRAES_MIN) {
+				if (Pl - Pwec < PRAES_MAX) {
+					PRAESdschg = Pl - Pwec;
+				}else{
+					PRAESdschg = PRAES_MAX;
+					dshcg_gen = true;
+					start GeneratorWork;
+				}
+			}else{
+				PRAESdschg = 0;
+				if (process GeneratorWork in state stop){
+					start GeneratorWork;
+				}
+				stop;
+			}
+		}
+	}
+	
+	process GeneratorWork :: node Main {
+		state control{
+			if (dshcg_gen){
+				dshcg_gen = false;
+				Pdg = Pl - Pwec - PRAES_MAX;
+			}else{
+				if (CycleCh && Pl - Pwec < PDG_MAX*PDG_CC && SOC<1){
+					PRAESchg = PRAES_MAX;
+					Pdg = Pl - Pwec + PRAES_MAX;
+				}else{
+					Pdg = Pl - Pwec;
+				}
+			}
+			
+		}
+	}
+}

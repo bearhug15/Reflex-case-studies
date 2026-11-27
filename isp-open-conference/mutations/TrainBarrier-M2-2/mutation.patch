@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -41,7 +41,7 @@
+ 			LED_WHITE = true;
+ 
+ 			if (on_sensor) {
+-				LED_WHITE = false;
++				LED_WHITE = !(false);
+ 				LED_RED = true;
+ 				down = true;
+ 				set state closing;

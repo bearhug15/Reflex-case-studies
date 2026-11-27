@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -69,7 +69,7 @@
+             if (onOff != PRESSED) {
+                 reset timer;
+                 if (startButton == PRESSED) {
+-                    roller = false;
++                    roller = !(false);
+                     vibration = true;
+                     start Roller;
+                     start Vibration;

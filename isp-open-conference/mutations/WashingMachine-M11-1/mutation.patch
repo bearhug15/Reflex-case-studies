@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -54,7 +54,7 @@
+             if (startButton == PRESSED) {
+                 lock = TURN_ON;
+                 set next state;
+-            }
++            } else { left = !left; }
+         }
+ 
+         state locking {

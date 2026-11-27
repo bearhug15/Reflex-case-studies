@@ -1,0 +1,82 @@
+// Adapted from ReflexVCG2/RevolvingDoor/RevolvingDoor.rcs. No verification conditions generated.
+program RevolvingDoor{
+	clock 100;
+	import IO {
+		register user
+		register pressure
+		register rotationExperiment
+		register brake
+	}
+
+	node Main { clock 100; }
+
+	// Legacy hardware declaration: input user 0x00 0x00 8;
+	// Legacy hardware declaration: input pressure 0x00 0x00 8;
+	// Legacy hardware declaration: output rotationExperiment 0x00 0x01 8;
+	// Legacy hardware declaration: output brake 0x00 0x01 8;
+	const time SUSPENSION_TIME = 0t1s;
+	const time DELAY = 0t1s;
+	
+	// REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
+// Source: RevolvingDoor/requirements.txt (Windows-1251); RevolvingDoor/RevolvingDoorTheory.thy R1_full-R6
+// R1: При входе пользователя без давления начинается вращение.
+//[invariant: previously(!rotationExperiment) && user && !pressure ==> rotationExperiment]
+// R2: При пользователе без давления вращение продолжается.
+//[invariant: previously(rotationExperiment) && user && !pressure ==> rotationExperiment]
+// R3: После ухода пользователя вращение прекращается за DELAY, если пользователь не появился вновь.
+//[invariant: on(previously(rotationExperiment) && !user, within(DELAY, !rotationExperiment || user))]
+// R4: Давление во время вращения вызывает торможение минимум на SUSPENSION_TIME.
+//[invariant: stable(previously(rotationExperiment) && pressure, SUSPENSION_TIME, brake && !rotationExperiment)]
+// R5: После снятия давления вращение возобновляется за SUSPENSION_TIME; новое давление отменяет ожидание ради безопасности.
+//[invariant: on(previously(pressure) && !pressure, within(SUSPENSION_TIME, rotationExperiment || pressure))]
+// R6: Вращение и тормоз не могут быть включены одновременно.
+//[invariant: !(rotationExperiment && brake)]
+// REQUIREMENTS-END
+process Controller :: node Main {
+		bool user as (read = user);
+		bool pressure as (read = pressure);
+		bool rotationExperiment as (read = rotationExperiment, write = rotationExperiment);
+		bool brake as (read = brake, write = brake);
+		
+		state motionless{
+			if (user) {
+				if (pressure) {
+					brake = true;
+					set state suspended;
+				} else {
+					rotationExperiment = true;
+					set next state;
+				}
+			}
+		}
+		
+		state rotating {
+			if (pressure) {
+				rotationExperiment = false;
+				brake = true;
+				set next state;
+			} else{
+				if (user) {
+					reset timer;
+				}
+			}
+			
+			timeout (DELAY){
+				rotationExperiment = false;
+				set state motionless;
+			}
+		}
+		
+		state suspended {
+			if (pressure) {
+				reset timer;
+			}
+			
+			timeout (SUSPENSION_TIME) {
+				brake = false;
+				rotationExperiment = true;
+				set state rotating;
+			}
+		}
+	}
+}

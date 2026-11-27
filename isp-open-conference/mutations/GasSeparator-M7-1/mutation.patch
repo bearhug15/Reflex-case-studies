@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -12,7 +12,7 @@
+ //   R4  once the emergency stop has emptied the vessel, nothing fills, heats or empties it
+ //       until the purge is over, and the emergency light stays on throughout
+ //
+-//[invariant: !(filling && emptying)]
++//[invariant: (!(filling && emptying)) && !filling]
+ //[invariant: !(heater && emptying)]
+ //[invariant: previously(in(EmergencyControl, autoMode)) && in(EmergencyControl, autoMode) ==> !(EmergencyBtn || ThighAbnormally || PhighAbnormally)]
+ program GasSeparator {

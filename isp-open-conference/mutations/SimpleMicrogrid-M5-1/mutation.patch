@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -105,6 +105,7 @@
+ 				}else{
+ 					PRAESdschg = PRAES_MAX;
+ 					dshcg_gen = true;
++            dshcg_gen = dshcg_gen;
+ 					start GeneratorWork;
+ 				}
+ 			}else{

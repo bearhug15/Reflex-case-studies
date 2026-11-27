@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -37,6 +37,7 @@
+ 	
+ 	process Init :: node Main {
+ 		state init {
++            start Unlocker;
+ 			start Controller;
+ 			start EntranceController;
+ 			stop;

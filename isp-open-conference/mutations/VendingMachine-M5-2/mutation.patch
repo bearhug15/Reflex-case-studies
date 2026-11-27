@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -106,6 +106,7 @@
+ 		}
+ 		state payOut{
+ 			dispense = true;
++            dispense = dispense;
+ 			change = credit;
+ 			if (paidOut){
+ 				dispense = false;

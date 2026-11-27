@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -94,6 +94,7 @@
+ 		
+ 		state heating {
+ 			heater = true;
++            heater = heater;
+ 			lid = LOCKED;
+ 			if (temperature >= BOILING_POINT){
+ 				heater = false;

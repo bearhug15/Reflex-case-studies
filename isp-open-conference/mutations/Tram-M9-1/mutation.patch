@@ -1,0 +1,32 @@
+--- before.rcs
++++ after.rcs
+@@ -43,14 +43,6 @@
+     const bool TURN_OFF = false;
+     const time CLOSING_ATTEMPTS_INTERVAL = 0t2m;
+     const time REQ_STOP_SIGNAL_DURATION = 0t1s;
+-
+-    process Init :: node Main {
+-        state init {
+-            start AutoDoors;
+-            start RequestStopController;
+-            stop;
+-        }
+-    }
+ 
+     process AutoDoors :: node Main {
+         state closed {
+@@ -108,6 +100,14 @@
+         }
+     }
+ 
++    process Init :: node Main {
++        state init {
++            start AutoDoors;
++            start RequestStopController;
++            stop;
++        }
++    }
++
+     process Closing :: node Main {
+         state closing {
+             close = true;

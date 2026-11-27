@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -44,7 +44,7 @@
+ 			if (carInFront) {
+ 				start Opening;
+ 				set next state;
+-			}
++			} else { up = !up; }
+ 		}
+ 
+ 		state waitingForCarPassing {

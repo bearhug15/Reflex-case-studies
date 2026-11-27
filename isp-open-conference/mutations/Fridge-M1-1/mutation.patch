@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -25,7 +25,7 @@
+ 	// Legacy hardware declaration: output out 0x00 0x01 8;
+ 	const bool OPEN = true;
+     const bool CLOSED = false;
+-	const time OPEN_DOOR_TIME_LIMIT = 0t30s;
++	const time OPEN_DOOR_TIME_LIMIT = 0t31s;
+ 	
+ 	bool fridgeTempGreaterMin as (read = inp, bit = 0);
+ 	bool fridgeTempGreaterMax as (read = inp, bit = 1);

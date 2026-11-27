@@ -1,0 +1,146 @@
+// Adapted from ReflexVCG2/Escalator/Escalator.rcs. No verification conditions generated.
+// REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
+// Source: Escalator/requirements.TXT; Escalator/Requirements.thy R1-R5
+// R1a: Пользователь запускает движение вверх в нормальных условиях.
+//[invariant: previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !up && !down) && (userAtTop || userAtBottom) && directionSwitch == UP && !alarmButton && !stuck ==> up]
+//[invariant: !up]
+// R1b: То же для движения вниз; обе стороны входа учтены по тексту требования.
+//[invariant: previously(!in(Ctrl, stuckState) && !in(Ctrl, emergency) && !up && !down) && (userAtTop || userAtBottom) && directionSwitch == DOWN && !alarmButton && !stuck ==> down]
+// R2: При отсутствии пользователей движение прекращается за DELAY, если пользователь не появился вновь.
+//[invariant: on(previously(up || down) && !userAtTop && !userAtBottom, within(DELAY, (!up && !down) || userAtTop || userAtBottom))]
+// R3a: Продолжение движения вверх при пользователях без аварии или застревания.
+//[invariant: previously(up && !alarmButton && !stuck) && (userAtTop || userAtBottom) && !alarmButton && !stuck ==> up]
+// R3b: То же для движения вниз.
+//[invariant: previously(down && !alarmButton && !stuck) && (userAtTop || userAtBottom) && !alarmButton && !stuck ==> down]
+// R4: При застревании движение прекращается и остаётся выключенным минимум SUSPENSION_TIME согласно тексту.
+//[invariant: stable(previously(up || down) && stuck, SUSPENSION_TIME, !up && !down)]
+// R5: Тревожная кнопка останавливает движение не позднее 0.2 секунды по тексту требования.
+//[invariant: on(alarmButton, within(T#200ms, !up && !down))]
+// REQUIREMENTS-END
+program Escalator{
+	clock 100;
+	import IO {
+		register inp
+		register out
+	}
+
+	node Main { clock 100; }
+
+	// Legacy hardware declaration: input inp 0x00 0x00 8;
+	// Legacy hardware declaration: output out 0x00 0x01 8;
+	
+	bool userAtTop as (read = inp, bit = 0);
+	bool userAtBottom as (read = inp, bit = 1);
+	bool directionSwitch as (read = inp, bit = 2);
+	bool alarmButton as (read = inp, bit = 3);
+	bool stuck as (read = inp, bit = 4);
+	
+	bool up as (read = out, write = out, bit = 0);
+	bool down as (read = out, write = out, bit = 1);
+	
+	const bool UP = true;
+	const bool DOWN = false;
+	const time DELAY = 0t2m;
+	const time SUSPENSION_TIME = 0t1s;
+	
+	bool direction;
+	bool moving;
+	
+	process Ctrl :: node Main {
+		state motionless{
+			if (alarmButton) {
+				set state emergency;
+			} else {
+				if (stuck) {
+					set state stuckState;
+				} else {
+					if (userAtTop || userAtBottom){
+						if (directionSwitch == UP){
+							up = true;
+							moving = true;
+							direction = UP;
+							set state goUp;
+						} else{
+							down = true;
+							moving = true;
+							direction = DOWN;
+							set state goDown;
+						}
+					} else{
+						direction = directionSwitch;
+					}
+				}
+			}
+		}
+		
+		state goUp{
+			if (alarmButton){
+				set state emergency;
+			} else{
+				if (stuck){
+					set state stuckState;
+				} else {
+					if (userAtTop || userAtBottom){
+						reset timer;
+					}
+				}
+			}
+			timeout DELAY{
+				up = false;
+				moving = false;
+				direction = directionSwitch;
+				set state motionless;
+			}
+		}
+		
+		state goDown{
+			if (alarmButton){
+				set state emergency;
+			} else{
+				if (stuck){
+					set state stuckState;
+				} else {
+					if (userAtTop || userAtBottom){
+						reset timer;
+					}
+				}
+			}
+			timeout DELAY{
+				down = false;
+				moving = false;
+				direction = directionSwitch;
+				set state motionless;
+			}
+		}
+		
+		state stuckState{
+			up = false;
+			down = false;
+			if (alarmButton){
+				set state emergency;
+			} else {
+				if (stuck){
+					reset timer;
+				}
+			}
+			timeout SUSPENSION_TIME{
+				if (moving){
+					if (direction == UP){
+						up = true;
+						set state goUp;
+					} else {
+						down = true;
+						set state goDown;
+					}
+				} else {
+					set state motionless;
+				}
+			}
+		}
+		
+		state emergency{
+			up = false;
+			down = false;
+		}
+	}
+}

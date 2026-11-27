@@ -1,0 +1,7 @@
+--- before.rcs
++++ after.rcs
+@@ -1,3 +1,4 @@
++// Incremental experiment: comment-only control.
+ // Level crossing: a train on the sensor lowers the gate and shows red; once it has gone the
+ // gate is lifted again and the light turns back to white.
+ //

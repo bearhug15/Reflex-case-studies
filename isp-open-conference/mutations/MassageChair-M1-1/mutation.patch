@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -41,7 +41,7 @@
+     const bool PRESSED = true;
+     const bool TURN_ON = true;
+     const bool TURN_OFF = false;
+-    const time ROLLER_MASSAGE_TIME = 0t10m;
++    const time ROLLER_MASSAGE_TIME = 0t11m;
+     const time VIBRATION_MASSAGE_TIME = 0t30m;
+     const time ON_OFF_TIME = 0t1s;
+   

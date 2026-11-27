@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -79,7 +79,7 @@
+ 					mode = CHOICE;
+ 					set next state;
+ 				}
+-			}
++			} else { product1 = !product1; }
+ 		}
+ 		state choice{
+ 			if (cancel){

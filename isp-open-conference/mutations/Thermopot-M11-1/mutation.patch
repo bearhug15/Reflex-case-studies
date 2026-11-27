@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -78,7 +78,7 @@
+ 				} else {
+ 					if (button3 == PRESSED){
+ 						selectedTemp = TEMP3;
+-					}
++					} else { heater = !heater; }
+ 				}
+ 			}
+ 		}

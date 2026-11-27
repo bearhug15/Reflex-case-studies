@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -11,7 +11,7 @@
+ //   R5  a car under the open barrier keeps it open
+ //   R6  the arm is driven down only while the barrier is closing
+ //
+-//[invariant: !(up && down)]
++//[invariant: (!(up && down)) && !up]
+ //[invariant: !(green && red)]
+ //[invariant: peCarUnder ==> !down]
+ //[invariant: green ==> in(Opening, open)]

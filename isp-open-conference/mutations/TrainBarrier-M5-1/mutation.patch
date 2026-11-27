@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -39,6 +39,7 @@
+ 		//[invariant: !up && !down && !LED_RED]
+ 		state openned {
+ 			LED_WHITE = true;
++            LED_WHITE = LED_WHITE;
+ 
+ 			if (on_sensor) {
+ 				LED_WHITE = false;

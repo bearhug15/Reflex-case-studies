@@ -1,0 +1,78 @@
+--- before.rcs
++++ after.rcs
+@@ -1,6 +1,6 @@
+-// Pedestrian crossing light: red for at least ten seconds; a press of the button, during
++// Pedestrian crossing lightExperiment: red for at least ten seconds; a press of the button, during
+ // or after that, turns it green five seconds later, and green lasts thirty seconds.
+-// light = true is green, false is red.
++// lightExperiment = true is green, false is red.
+ //
+ // Ported from trafficLights.rx of the earlier case study. The requirements are R1-R5 of its
+ // trafficLightsTheory.thy, with its cycle counts written as times (150 cycles = 15 s):
+@@ -11,11 +11,11 @@
+ //   R5  red just lit stays red for 15 s
+ // The constants green and red are renamed GREEN and RED: green is also a state.
+ //
+-//[invariant: within(previously(!light && !button) && button, T#15s, light)]
+-//[invariant: stable(previously(!light) && light, T#30s, light)]
+-//[invariant: within(previously(!light) && light, T#30s, !light)]
+-//[invariant: during(previously(light) && !light, button, !light)]
+-//[invariant: stable(previously(light) && !light, T#15s, !light)]
++//[invariant: within(previously(!lightExperiment && !button) && button, T#15s, lightExperiment)]
++//[invariant: stable(previously(!lightExperiment) && lightExperiment, T#30s, lightExperiment)]
++//[invariant: within(previously(!lightExperiment) && lightExperiment, T#30s, !lightExperiment)]
++//[invariant: during(previously(lightExperiment) && !lightExperiment, button, !lightExperiment)]
++//[invariant: stable(previously(lightExperiment) && !lightExperiment, T#15s, !lightExperiment)]
+ program TrafficLights {
+ 	clock 100;
+ 
+@@ -27,7 +27,7 @@
+ 	node Main { clock 100; }
+ 
+ 	bool button as (read = buttonPort, bit = 0);
+-	bool light as (read = lightPort, write = lightPort, bit = 0);
++	bool lightExperiment as (read = lightPort, write = lightPort, bit = 0);
+ 	bool bpressed;
+ 
+ 	const bool GREEN = true;
+@@ -39,7 +39,7 @@
+ 	const time green_time_limit = 0t30s;
+ 
+ 	process Controller :: node Main {
+-		//[invariant: !light && time(Controller) <= T#10s]
++		//[invariant: !lightExperiment && time(Controller) <= T#10s]
+ 		state minimalRed {
+ 			if (button) {
+ 				bpressed = true;
+@@ -49,26 +49,26 @@
+ 			}
+ 		}
+ 
+-		//[invariant: !light]
++		//[invariant: !lightExperiment]
+ 		state redAfterMinimalRed {
+ 			if (bpressed || button) {
+ 				set next state;
+ 			}
+ 		}
+ 
+-		//[invariant: !light && time(Controller) <= T#5s]
++		//[invariant: !lightExperiment && time(Controller) <= T#5s]
+ 		state redToGreen {
+ 			timeout red_to_green {
+-				light = GREEN;
++				lightExperiment = GREEN;
+ 				bpressed = false;
+ 				set next state;
+ 			}
+ 		}
+ 
+-		//[invariant: light && !bpressed && time(Controller) <= T#30s]
++		//[invariant: lightExperiment && !bpressed && time(Controller) <= T#30s]
+ 		state green {
+ 			timeout green_time_limit {
+-				light = RED;
++				lightExperiment = RED;
+ 				set state minimalRed;
+ 			}
+ 		}

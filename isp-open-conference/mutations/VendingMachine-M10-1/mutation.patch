@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -124,7 +124,7 @@
+ 				lockChanger = false;
+ 				start PaymentAcceptance;
+ 				mode = ADD_MONEY;
+-				if (cancel || credit >= PRICE1){
++				if ((credit >= PRICE1) || (cancel)){
+ 					lockChanger = true;
+ 					stop PaymentAcceptance;
+ 					if (cancel){

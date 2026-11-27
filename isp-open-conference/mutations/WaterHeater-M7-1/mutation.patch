@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -3,7 +3,7 @@
+ // N identifiers distinguish new requirements from translated legacy R identifiers.
+ // previously(true) excludes the initial boundary before the first controller cycle.
+ // N1 (proposed): Нагреватель не должен работать без воды.
+-//[invariant: heater ==> waterPresence]
++//[invariant: (heater ==> waterPresence) && !intake]
+ // N2 (proposed): После цикла при выключенном выключателе подача воды и нагрев выключены.
+ //[invariant: previously(true) && !sswitch ==> !intake && !heater]
+ // N3 (proposed): В выключенном состоянии контроллера исполнительные выходы выключены.

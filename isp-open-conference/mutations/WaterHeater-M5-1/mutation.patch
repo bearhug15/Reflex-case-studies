@@ -1,0 +1,10 @@
+--- before.rcs
++++ after.rcs
+@@ -48,6 +48,7 @@
+         state turnedOn {
+             if (sswitch == TURNED_OFF) {
+                 intake = TURNED_OFF;
++            intake = intake;
+                 heater = TURNED_OFF;
+                 set state turnedOff;
+                 stop Filling;
