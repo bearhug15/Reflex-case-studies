@@ -1,0 +1,11 @@
+--- before.rcs
++++ after.rcs
+@@ -11,7 +11,7 @@
+ //   R5  red just lit stays red for 15 s
+ // The constants green and red are renamed GREEN and RED: green is also a state.
+ //
+-//[invariant: within(previously(!light && !button) && button, T#15s, light)]
++//[invariant: (within(previously(!light && !button) && button, T#15s, light)) && !light]
+ //[invariant: stable(previously(!light) && light, T#30s, light)]
+ //[invariant: within(previously(!light) && light, T#30s, !light)]
+ //[invariant: during(previously(light) && !light, button, !light)]
