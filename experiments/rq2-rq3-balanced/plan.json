@@ -1,17 +1,35 @@
 {
   "programs": {
     "Barrier": "barrier.rcs",
-    "Fridge": "Fridge.rcs",
-    "SmartLighting": "SmartLighting.rcs",
-    "WashingMachine": "WashingMachine.rcs"
+    "Thermopot": "Thermopot.rcs",
+    "WaterHeater": "WaterHeater.rcs",
+    "SmartLighting": "SmartLighting.rcs"
   },
-  "query_ms": 1000,
+  "query_ms": 500,
   "vc_ms": null,
   "threads": 4,
   "repeats": 3,
   "seed": 2026,
-  "modes": ["none", "exact", "slice", "cores", "slice-cores"],
-  "mutations": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11"],
+  "modes": [
+    "none",
+    "exact",
+    "slice",
+    "cores",
+    "slice-cores"
+  ],
+  "mutations": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11"
+  ],
   "run_count": 720,
   "temporal": "explicit",
   "extra_invariants": "high",
@@ -22,47 +40,383 @@
   },
   "pilot": {
     "mode": "none",
-    "query_ms": [1000, 2000],
-    "external_timeout_s": 120,
-    "total_limit_s": 360,
-    "runs": [
-      {"program": "Barrier", "query_ms": 1000, "status": "complete", "wall_s": 32.969, "vcs": 33, "parts": 396, "proved": 394},
-      {"program": "Barrier", "query_ms": 2000, "status": "complete", "wall_s": 33.766, "vcs": 33, "parts": 396, "proved": 394},
-      {"program": "Fridge", "query_ms": 1000, "status": "external_timeout", "wall_s": 120.078},
-      {"program": "SmartLighting", "query_ms": 1000, "status": "external_timeout", "wall_s": 120.063},
-      {"program": "WashingMachine", "query_ms": 1000, "status": "pilot_budget_exhausted", "wall_s": 53.156}
+    "query_ms": [
+      500,
+      1000
     ],
-    "not_run_at_2000_ms": ["Fridge", "SmartLighting", "WashingMachine"],
-    "decision": "1000 ms proved the same 394/396 parts as 2000 ms on Barrier. The other programs are provisional choices with existing timeouts and different controller domains. Their proof coverage and duration target remain unverified."
+    "external_timeout_s": 180,
+    "runs": [
+      {
+        "program": "Fridge",
+        "query_ms": 1000,
+        "status": "external_timeout",
+        "wall_s": 180.062
+      },
+      {
+        "program": "SimpleMicrogrid",
+        "query_ms": 500,
+        "status": "smt_error",
+        "wall_s": 9.733672,
+        "smt_wall_s": 0.687796,
+        "vcs": 56,
+        "parts": 504,
+        "proved": 0,
+        "errors": 56,
+        "untranslated": 0,
+        "proved_fraction": 0.0
+      },
+      {
+        "program": "Turnstile",
+        "query_ms": 500,
+        "status": "external_timeout",
+        "wall_s": 180.172
+      },
+      {
+        "program": "Microgrid",
+        "query_ms": 500,
+        "status": "external_timeout",
+        "wall_s": 180.078,
+        "generator": "real_literals_fixed"
+      },
+      {
+        "program": "SimpleMicrogrid",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 67.535108,
+        "smt_wall_s": 58.627402,
+        "vcs": 56,
+        "parts": 504,
+        "proved": 464,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.920635,
+        "generator": "real_literals_fixed"
+      },
+      {
+        "program": "BottleFilling",
+        "query_ms": 500,
+        "status": "external_timeout",
+        "wall_s": 180.062
+      },
+      {
+        "program": "Engine",
+        "query_ms": 500,
+        "status": "external_timeout",
+        "wall_s": 180.078
+      },
+      {
+        "program": "Fridge",
+        "query_ms": 500,
+        "status": "external_timeout",
+        "wall_s": 180.094
+      },
+      {
+        "program": "SmartLighting",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 144.694832,
+        "smt_wall_s": 135.420986,
+        "vcs": 120,
+        "parts": 960,
+        "proved": 847,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.882292
+      },
+      {
+        "program": "WashingMachine",
+        "query_ms": 500,
+        "status": "external_timeout",
+        "wall_s": 180.063
+      },
+      {
+        "program": "Thermopot",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 139.538306,
+        "smt_wall_s": 130.606773,
+        "vcs": 41,
+        "parts": 451,
+        "proved": 286,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.634146
+      },
+      {
+        "program": "WaterHeater",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 83.415924,
+        "smt_wall_s": 74.548743,
+        "vcs": 72,
+        "parts": 576,
+        "proved": 510,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.885417
+      },
+      {
+        "program": "Microgrid",
+        "query_ms": 500,
+        "status": "smt_error",
+        "wall_s": 9.403607,
+        "smt_wall_s": 0.509255,
+        "vcs": 56,
+        "parts": 504,
+        "proved": 0,
+        "errors": 56,
+        "untranslated": 0,
+        "proved_fraction": 0.0
+      },
+      {
+        "program": "Barrier",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 25.829992,
+        "smt_wall_s": 17.168616,
+        "vcs": 33,
+        "parts": 396,
+        "proved": 394,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.994949
+      },
+      {
+        "program": "Thermopot",
+        "query_ms": 1000,
+        "status": "complete",
+        "wall_s": 157.57054,
+        "smt_wall_s": 148.66108,
+        "vcs": 41,
+        "parts": 451,
+        "proved": 357,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.791574
+      },
+      {
+        "program": "WaterHeater",
+        "query_ms": 1000,
+        "status": "complete",
+        "wall_s": 133.835952,
+        "smt_wall_s": 124.633336,
+        "vcs": 72,
+        "parts": 576,
+        "proved": 518,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.899306
+      },
+      {
+        "program": "Microgrid",
+        "query_ms": 1000,
+        "status": "smt_error",
+        "wall_s": 9.838989,
+        "smt_wall_s": 0.677022,
+        "vcs": 56,
+        "parts": 504,
+        "proved": 0,
+        "errors": 56,
+        "untranslated": 0,
+        "proved_fraction": 0.0
+      }
+    ],
+    "selected_runs": [
+      {
+        "program": "Barrier",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 25.829992,
+        "smt_wall_s": 17.168616,
+        "vcs": 33,
+        "parts": 396,
+        "proved": 394,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.994949
+      },
+      {
+        "program": "Thermopot",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 139.538306,
+        "smt_wall_s": 130.606773,
+        "vcs": 41,
+        "parts": 451,
+        "proved": 286,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.634146
+      },
+      {
+        "program": "WaterHeater",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 83.415924,
+        "smt_wall_s": 74.548743,
+        "vcs": 72,
+        "parts": 576,
+        "proved": 510,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.885417
+      },
+      {
+        "program": "SmartLighting",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 144.694832,
+        "smt_wall_s": 135.420986,
+        "vcs": 120,
+        "parts": 960,
+        "proved": 847,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.882292
+      }
+    ],
+    "earlier_pilot": {
+      "external_timeout_s": 120,
+      "runs": [
+        {
+          "program": "Barrier",
+          "query_ms": 1000,
+          "status": "complete",
+          "wall_s": 32.969,
+          "vcs": 33,
+          "parts": 396,
+          "proved": 394
+        },
+        {
+          "program": "Barrier",
+          "query_ms": 2000,
+          "status": "complete",
+          "wall_s": 33.766,
+          "vcs": 33,
+          "parts": 396,
+          "proved": 394
+        },
+        {
+          "program": "Fridge",
+          "query_ms": 1000,
+          "status": "external_timeout",
+          "wall_s": 120.078
+        },
+        {
+          "program": "SmartLighting",
+          "query_ms": 1000,
+          "status": "external_timeout",
+          "wall_s": 120.063
+        },
+        {
+          "program": "WashingMachine",
+          "query_ms": 1000,
+          "status": "pilot_budget_exhausted",
+          "wall_s": 53.156
+        }
+      ]
+    }
   },
   "smoke": {
     "program": "Barrier",
     "planned": 15,
-    "completed": 7,
-    "time_limit_s": 235,
-    "status": "time_limit_reached",
+    "query_ms": 500,
     "csv": "work/smoke_runs.csv",
-    "completed_versions": {
-      "none": ["cold"],
-      "exact": ["cold", "M2", "M6"],
-      "slice": ["cold"],
-      "cores": [],
-      "slice-cores": ["cold", "M2"]
+    "completed": 15,
+    "closed_exact_cache": 1100,
+    "closed_gen_cache": 405,
+    "closed_core_cache": 415,
+    "core_extract_calls": 845,
+    "core_recheck_calls": 612,
+    "m6_closed_core_cache": {
+      "cores": 286,
+      "slice-cores": 129
     },
-    "closed_exact_cache": 551,
-    "closed_gen_cache": 192,
-    "closed_core_cache": 0,
-    "core_extract_calls": 199,
-    "core_recheck_calls": 132,
-    "closure_balance_passed": true
+    "check_metrics_passed": true,
+    "resumed_original_smoke": {
+      "query_ms": 1000,
+      "csv": "work/smoke-1000/smoke_runs.csv",
+      "completed": 15,
+      "closed_exact_cache": 1103,
+      "closed_gen_cache": 405,
+      "closed_core_cache": 416,
+      "core_extract_calls": 844,
+      "core_recheck_calls": 624,
+      "m6_closed_core_cache": {
+        "cores": 287,
+        "slice-cores": 129
+      },
+      "check_metrics_passed": true
+    }
   },
-  "runtime_scenario": {
-    "total_hours": [15, 29],
-    "barrier_none_seconds": 32.969,
-    "other_programs_none_seconds": [120, 240],
-    "stored_cold_multiplier": 1.5,
-    "stored_mutation_multiplier": 0.65,
-    "formula": "3 * (12 + 4 * stored_cold_multiplier + 44 * stored_mutation_multiplier) * sum(none seconds across programs) / 3600",
-    "note": "Illustrative scenario using assumed durations for incomplete pilot runs. The pilot does not validate an 8–12 hour runtime."
+  "runtime_projection": {
+    "total_hours": 20.03,
+    "per_program_hours": {
+      "Barrier": 1.377,
+      "Thermopot": 7.03,
+      "WaterHeater": 4.385,
+      "SmartLighting": 7.238
+    },
+    "target_hours": [
+      8,
+      14
+    ],
+    "within_target": false,
+    "cold_and_mutation_proxies": {
+      "M2": [
+        "M2",
+        "M3",
+        "M5",
+        "M11"
+      ],
+      "M6": [
+        "M1",
+        "M4",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10"
+      ]
+    },
+    "barrier_wall_ratio_to_none": {
+      "cold": {
+        "none": 1.0,
+        "exact": 1.239592,
+        "slice": 1.116566,
+        "cores": 1.582528,
+        "slice-cores": 1.161625
+      },
+      "M2": {
+        "none": 1.0,
+        "exact": 0.481646,
+        "slice": 0.491894,
+        "cores": 0.789306,
+        "slice-cores": 0.457139
+      },
+      "M6": {
+        "none": 1.0,
+        "exact": 0.996996,
+        "slice": 1.696577,
+        "cores": 0.991246,
+        "slice-cores": 1.084962
+      }
+    },
+    "additional_observations": [],
+    "method": "Sum the projected durations of all 720 runs. Use each program's cold none pilot and its RQ1 part counts. Apply the corresponding Barrier mode-to-none wall ratio for cold, M2 or M6. Use a measured program/mode/proxy wall time when available. Normalize between a mutation and its proxy by their part counts.",
+    "limitations": "Pilot and smoke timings include parallel validation activity. The warm-run projections use representative edits, so the actual wall time may differ.",
+    "launch_status": "runtime_target_unmet",
+    "additional_timeout": {
+      "program": "Thermopot",
+      "mode": "exact",
+      "mutation": "cold",
+      "query_ms": 500,
+      "threads": 4,
+      "external_timeout_s": 180
+    }
+  },
+  "mutation_m1_notes": {
+    "Thermopot": "The original starts boiling immediately. M1 adds a 200 ms timeout.",
+    "WaterHeater": "The original checks the lower water level immediately. M1 adds a 200 ms timeout before the check."
   }
 }
