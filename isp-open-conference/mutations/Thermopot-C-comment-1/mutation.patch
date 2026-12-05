@@ -1,7 +1,0 @@
---- before.rcs
-+++ after.rcs
-@@ -1,3 +1,4 @@
-+// Incremental experiment: comment-only control.
- // Adapted from ReflexVCG2/Thermopot/Thermopot.rcs. No verification conditions generated.
- // REQUIREMENTS-BEGIN: translated requirements; see README.md for corrections.
- // Source: Thermopot/ThermopotTheory.thy: commented R1-R5 and Russian requirements

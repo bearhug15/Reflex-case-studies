@@ -1,7 +1,0 @@
---- before.rcs
-+++ after.rcs
-@@ -1,3 +1,4 @@
-+// Incremental experiment: comment-only control.
- // Pedestrian crossing light: red for at least ten seconds; a press of the button, during
- // or after that, turns it green five seconds later, and green lasts thirty seconds.
- // light = true is green, false is red.
