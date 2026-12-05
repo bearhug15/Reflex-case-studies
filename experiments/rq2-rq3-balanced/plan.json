@@ -3,7 +3,7 @@
     "Barrier": "barrier.rcs",
     "Thermopot": "Thermopot.rcs",
     "WaterHeater": "WaterHeater.rcs",
-    "SmartLighting": "SmartLighting.rcs"
+    "Microgrid": "Microgrid.rcs"
   },
   "query_ms": 500,
   "vc_ms": null,
@@ -74,6 +74,51 @@
       {
         "program": "Microgrid",
         "query_ms": 500,
+        "status": "complete",
+        "wall_s": 67.621702,
+        "smt_wall_s": 58.812206,
+        "vcs": 56,
+        "parts": 504,
+        "proved": 466,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.924603,
+        "generator": "real_literals_fixed",
+        "load": "no_concurrent_smt_runs"
+      },
+      {
+        "program": "Thermopot",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 104.931174,
+        "smt_wall_s": 96.159098,
+        "vcs": 41,
+        "parts": 451,
+        "proved": 335,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.742794,
+        "generator": "real_literals_fixed",
+        "load": "no_concurrent_smt_runs"
+      },
+      {
+        "program": "WaterHeater",
+        "query_ms": 500,
+        "status": "complete",
+        "wall_s": 64.603566,
+        "smt_wall_s": 55.799396,
+        "vcs": 72,
+        "parts": 576,
+        "proved": 521,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.904514,
+        "generator": "real_literals_fixed",
+        "load": "no_concurrent_smt_runs"
+      },
+      {
+        "program": "Microgrid",
+        "query_ms": 500,
         "status": "external_timeout",
         "wall_s": 180.078,
         "generator": "real_literals_fixed"
@@ -90,6 +135,20 @@
         "errors": 0,
         "untranslated": 0,
         "proved_fraction": 0.920635,
+        "generator": "real_literals_fixed"
+      },
+      {
+        "program": "Microgrid",
+        "query_ms": 1000,
+        "status": "complete",
+        "wall_s": 47.574052,
+        "smt_wall_s": 38.756226,
+        "vcs": 56,
+        "parts": 504,
+        "proved": 503,
+        "errors": 0,
+        "untranslated": 0,
+        "proved_fraction": 0.998016,
         "generator": "real_literals_fixed"
       },
       {
@@ -239,40 +298,46 @@
         "program": "Thermopot",
         "query_ms": 500,
         "status": "complete",
-        "wall_s": 139.538306,
-        "smt_wall_s": 130.606773,
+        "wall_s": 104.931174,
+        "smt_wall_s": 96.159098,
         "vcs": 41,
         "parts": 451,
-        "proved": 286,
+        "proved": 335,
         "errors": 0,
         "untranslated": 0,
-        "proved_fraction": 0.634146
+        "proved_fraction": 0.742794,
+        "generator": "real_literals_fixed",
+        "load": "no_concurrent_smt_runs"
       },
       {
         "program": "WaterHeater",
         "query_ms": 500,
         "status": "complete",
-        "wall_s": 83.415924,
-        "smt_wall_s": 74.548743,
+        "wall_s": 64.603566,
+        "smt_wall_s": 55.799396,
         "vcs": 72,
         "parts": 576,
-        "proved": 510,
+        "proved": 521,
         "errors": 0,
         "untranslated": 0,
-        "proved_fraction": 0.885417
+        "proved_fraction": 0.904514,
+        "generator": "real_literals_fixed",
+        "load": "no_concurrent_smt_runs"
       },
       {
-        "program": "SmartLighting",
+        "program": "Microgrid",
         "query_ms": 500,
         "status": "complete",
-        "wall_s": 144.694832,
-        "smt_wall_s": 135.420986,
-        "vcs": 120,
-        "parts": 960,
-        "proved": 847,
+        "wall_s": 67.621702,
+        "smt_wall_s": 58.812206,
+        "vcs": 56,
+        "parts": 504,
+        "proved": 466,
         "errors": 0,
         "untranslated": 0,
-        "proved_fraction": 0.882292
+        "proved_fraction": 0.924603,
+        "generator": "real_literals_fixed",
+        "load": "no_concurrent_smt_runs"
       }
     ],
     "earlier_pilot": {
@@ -350,18 +415,18 @@
     }
   },
   "runtime_projection": {
-    "total_hours": 20.03,
+    "total_hours": 13.497,
     "per_program_hours": {
       "Barrier": 1.377,
-      "Thermopot": 7.03,
-      "WaterHeater": 4.385,
-      "SmartLighting": 7.238
+      "Thermopot": 5.286,
+      "WaterHeater": 3.396,
+      "Microgrid": 3.438
     },
     "target_hours": [
       8,
       14
     ],
-    "within_target": false,
+    "within_target": true,
     "cold_and_mutation_proxies": {
       "M2": [
         "M2",
@@ -405,18 +470,20 @@
     "additional_observations": [],
     "method": "Sum the projected durations of all 720 runs. Use each program's cold none pilot and its RQ1 part counts. Apply the corresponding Barrier mode-to-none wall ratio for cold, M2 or M6. Use a measured program/mode/proxy wall time when available. Normalize between a mutation and its proxy by their part counts.",
     "limitations": "Pilot and smoke timings include parallel validation activity. The warm-run projections use representative edits, so the actual wall time may differ.",
-    "launch_status": "runtime_target_unmet",
+    "launch_status": "within_target",
     "additional_timeout": {
       "program": "Thermopot",
       "mode": "exact",
       "mutation": "cold",
       "query_ms": 500,
       "threads": 4,
-      "external_timeout_s": 180
+      "external_timeout_s": 180,
+      "load": "concurrent_validation"
     }
   },
   "mutation_m1_notes": {
     "Thermopot": "The original starts boiling immediately. M1 adds a 200 ms timeout.",
-    "WaterHeater": "The original checks the lower water level immediately. M1 adds a 200 ms timeout before the check."
+    "WaterHeater": "The original checks the lower water level immediately. M1 adds a 200 ms timeout before the check.",
+    "Microgrid": "The original declares TIMEDG_MIN without using it. M1 reduces it from 60 to 30 minutes and uses it as a real timeout."
   }
 }
