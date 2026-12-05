@@ -1,0 +1,68 @@
+{
+  "programs": {
+    "Barrier": "barrier.rcs",
+    "Fridge": "Fridge.rcs",
+    "SmartLighting": "SmartLighting.rcs",
+    "WashingMachine": "WashingMachine.rcs"
+  },
+  "query_ms": 1000,
+  "vc_ms": null,
+  "threads": 4,
+  "repeats": 3,
+  "seed": 2026,
+  "modes": ["none", "exact", "slice", "cores", "slice-cores"],
+  "mutations": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11"],
+  "run_count": 720,
+  "temporal": "explicit",
+  "extra_invariants": "high",
+  "reference_environment": {
+    "java": "17.0.1",
+    "cvc5": "1.4.2",
+    "os": "Windows"
+  },
+  "pilot": {
+    "mode": "none",
+    "query_ms": [1000, 2000],
+    "external_timeout_s": 120,
+    "total_limit_s": 360,
+    "runs": [
+      {"program": "Barrier", "query_ms": 1000, "status": "complete", "wall_s": 32.969, "vcs": 33, "parts": 396, "proved": 394},
+      {"program": "Barrier", "query_ms": 2000, "status": "complete", "wall_s": 33.766, "vcs": 33, "parts": 396, "proved": 394},
+      {"program": "Fridge", "query_ms": 1000, "status": "external_timeout", "wall_s": 120.078},
+      {"program": "SmartLighting", "query_ms": 1000, "status": "external_timeout", "wall_s": 120.063},
+      {"program": "WashingMachine", "query_ms": 1000, "status": "pilot_budget_exhausted", "wall_s": 53.156}
+    ],
+    "not_run_at_2000_ms": ["Fridge", "SmartLighting", "WashingMachine"],
+    "decision": "1000 ms proved the same 394/396 parts as 2000 ms on Barrier. The other programs are provisional choices with existing timeouts and different controller domains. Their proof coverage and duration target remain unverified."
+  },
+  "smoke": {
+    "program": "Barrier",
+    "planned": 15,
+    "completed": 7,
+    "time_limit_s": 235,
+    "status": "time_limit_reached",
+    "csv": "work/smoke_runs.csv",
+    "completed_versions": {
+      "none": ["cold"],
+      "exact": ["cold", "M2", "M6"],
+      "slice": ["cold"],
+      "cores": [],
+      "slice-cores": ["cold", "M2"]
+    },
+    "closed_exact_cache": 551,
+    "closed_gen_cache": 192,
+    "closed_core_cache": 0,
+    "core_extract_calls": 199,
+    "core_recheck_calls": 132,
+    "closure_balance_passed": true
+  },
+  "runtime_scenario": {
+    "total_hours": [15, 29],
+    "barrier_none_seconds": 32.969,
+    "other_programs_none_seconds": [120, 240],
+    "stored_cold_multiplier": 1.5,
+    "stored_mutation_multiplier": 0.65,
+    "formula": "3 * (12 + 4 * stored_cold_multiplier + 44 * stored_mutation_multiplier) * sum(none seconds across programs) / 3600",
+    "note": "Illustrative scenario using assumed durations for incomplete pilot runs. The pilot does not validate an 8–12 hour runtime."
+  }
+}
