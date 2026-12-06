@@ -11,3 +11,4 @@ ROOT
 *.jar
 __pycache__/
 runs.csv
+runs_slice_cores_v2.csv
