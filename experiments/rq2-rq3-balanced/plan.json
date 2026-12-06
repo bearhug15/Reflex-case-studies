@@ -8,7 +8,7 @@
   "query_ms": 500,
   "vc_ms": null,
   "threads": 4,
-  "repeats": 3,
+  "repeats": 2,
   "seed": 2026,
   "modes": [
     "none",
@@ -30,7 +30,7 @@
     "M10",
     "M11"
   ],
-  "run_count": 720,
+  "run_count": 480,
   "temporal": "explicit",
   "extra_invariants": "high",
   "reference_environment": {
