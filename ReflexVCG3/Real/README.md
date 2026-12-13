@@ -92,7 +92,7 @@ From the ReflexVCG tree, for each program:
 ```
 mvn package -DskipTests
 tools/export-case-study.sh <copy of program.rcs> <copy of program.proofs> \
-    D:/Reflex-case-studies/ReflexVCG3/Real/<Program>
+    "<case-studies-worktree>/ReflexVCG3/Real/<Program>"
 ```
 
 The script copies both files into the destination, so pass copies kept elsewhere rather than
