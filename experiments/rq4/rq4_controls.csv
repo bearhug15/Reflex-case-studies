@@ -1,0 +1,6 @@
+program,control,target,result,wall_ms,build_calls,base_builds,cache_entries_before,cache_entries_after,accepted_blocks,rejected_blocks,original_isabelle_id,isabelle_id,original_cache_entries,target_status,archived_base_parts,active_base_parts_after,mutation,verdict_file
+Thermopot,isabelle_identity_change,,pass,22250.901,1,0,0,5,11,0,Isabelle2025-2,Isabelle2025-2-RQ4-key2,5,,,,,D:\Reflex-case-studies\experiments\rq4\work\cache-o1ve3gsj\Thermopot\isabelle_identity_change-verdict.txt
+Thermopot,invalid_block_warm,Thermopot_VC11/req_0,pass,27713.345,2,0,5,5,10,1,Isabelle2025-2,Isabelle2025-2,5,failed,,,,D:\Reflex-case-studies\experiments\rq4\work\cache-o1ve3gsj\Thermopot\invalid_block_warm-verdict.txt
+Thermopot,rollback_without_archive,,pass,8.997,0,0,0,0,0,0,Isabelle2025-2,Isabelle2025-2,0,no_active_proof,11,0,M9,D:\Reflex-case-studies\experiments\rq4\work\cache-o1ve3gsj\Thermopot\rollback_without_archive-verdict.txt
+Microgrid,isabelle_identity_change,,pass,23072.593,1,0,0,11,12,0,Isabelle2025-2,Isabelle2025-2-RQ4-key2,11,,,,,D:\Reflex-case-studies\experiments\rq4\work\cache-o1ve3gsj\Microgrid\isabelle_identity_change-verdict.txt
+Microgrid,invalid_block_warm,Microgrid_VC10/constants,pass,15906.904,2,0,11,11,11,1,Isabelle2025-2,Isabelle2025-2,11,failed,,,,D:\Reflex-case-studies\experiments\rq4\work\cache-o1ve3gsj\Microgrid\invalid_block_warm-verdict.txt

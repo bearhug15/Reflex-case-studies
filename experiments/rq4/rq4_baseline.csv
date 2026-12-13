@@ -1,0 +1,5 @@
+program,exact_repeat,vcs,parts,open_vcs,open_parts,finalcheck_accepted_blocks,unique_proof_texts,counterexample_parts,accepted_vc_part_pairs
+Barrier,1,33,396,1,2,0,0,2,[]
+Thermopot,1,41,451,40,96,11,6,85,"[[""Thermopot_VC11"",""req_0""],[""Thermopot_VC11"",""req_4""],[""Thermopot_VC11"",""req_5""],[""Thermopot_VC11"",""req_6""],[""Thermopot_VC13"",""req_1""],[""Thermopot_VC13"",""req_2""],[""Thermopot_VC19"",""req_0""],[""Thermopot_VC19"",""req_6""],[""Thermopot_VC27"",""req_0""],[""Thermopot_VC27"",""req_6""],[""Thermopot_VC35"",""req_0""]]"
+WaterHeater,1,72,576,32,52,1,1,51,"[[""WaterHeater_VC45"",""req_3""]]"
+Microgrid,1,56,504,11,12,12,2,0,"[[""Microgrid_VC10"",""constants""],[""Microgrid_VC13"",""constants""],[""Microgrid_VC16"",""constants""],[""Microgrid_VC16"",""req_0""],[""Microgrid_VC22"",""constants""],[""Microgrid_VC37"",""constants""],[""Microgrid_VC38"",""constants""],[""Microgrid_VC39"",""constants""],[""Microgrid_VC40"",""constants""],[""Microgrid_VC41"",""constants""],[""Microgrid_VC44"",""constants""],[""Microgrid_VC49"",""constants""]]"

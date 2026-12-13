@@ -1,0 +1,13 @@
+work/
+out/
+snapshots/
+archive/
+*.thy
+ROOT
+*.smt2
+*.mv.db
+*.trace.db
+*.log
+*.jar
+*.class
+__pycache__/

@@ -1,0 +1,194 @@
+{
+  "generator": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\generator.jar",
+  "generator_sha256": "f2cda16ac3bac4447c856e4463f7eb298760c5c7146149c218eacf0d642486b8",
+  "java": "C:/Program Files/Java/jdk-17.0.1/bin/java.exe",
+  "cvc5": "D:/cvc5/bin/cvc5.exe",
+  "isabelle_home": "D:/Isabelle2025-2",
+  "isabelle": "D:/Isabelle2025-2/bin/isabelle",
+  "isabelle_version": "Isabelle2025-2",
+  "isabelle_cygwin_bash": "D:/Isabelle2025-2/contrib/cygwin/bin/bash.exe",
+  "source_plan": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\plan.json",
+  "source_results": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\runs.csv",
+  "open_exact_parts": "D:\\Reflex-case-studies\\experiments\\rq4\\open_exact_parts.csv",
+  "baseline_repeat": 1,
+  "settings": {
+    "mode": "exact",
+    "smt_threads": 4,
+    "smt_query_ms": 500,
+    "smt_vc_timeout": 0,
+    "temporal": "explicit",
+    "extra_invariants": "high",
+    "final_check_seconds": 60,
+    "regeneration_solver_calls": 0,
+    "initial_kernel_cache_entries": 0
+  },
+  "programs": {
+    "Barrier": {
+      "original": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\original\\barrier.rcs",
+      "mutations": {
+        "M1": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M1.rcs",
+        "M2": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M2.rcs",
+        "M3": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M3.rcs",
+        "M4": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M4.rcs",
+        "M5": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M5.rcs",
+        "M6": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M6.rcs",
+        "M7": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M7.rcs",
+        "M8": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M8.rcs",
+        "M9": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M9.rcs",
+        "M10": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M10.rcs",
+        "M11": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Barrier\\mutations\\M11.rcs"
+      },
+      "baseline_directory": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Barrier",
+      "accepted_thy_files": [],
+      "finalcheck_status": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Barrier\\VerificationStatus.txt",
+      "finalcheck_report": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Barrier\\VerificationReport.txt",
+      "finalcheck_log": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Barrier\\final-check.log",
+      "counterexample_theories": [
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\BarrierOpenCounterexamples.thy"
+      ],
+      "counterexample_log": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\barrier-witness.log",
+      "exact_snapshots": {
+        "r1": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\work\\snapshots\\Barrier\\exact\\r1.mv.db",
+        "r2": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\work\\snapshots\\Barrier\\exact\\r2.mv.db"
+      }
+    },
+    "Thermopot": {
+      "original": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\original\\Thermopot.rcs",
+      "mutations": {
+        "M1": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M1.rcs",
+        "M2": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M2.rcs",
+        "M3": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M3.rcs",
+        "M4": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M4.rcs",
+        "M5": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M5.rcs",
+        "M6": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M6.rcs",
+        "M7": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M7.rcs",
+        "M8": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M8.rcs",
+        "M9": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M9.rcs",
+        "M10": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M10.rcs",
+        "M11": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Thermopot\\mutations\\M11.rcs"
+      },
+      "baseline_directory": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot",
+      "accepted_thy_files": [
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot\\Thermopot_VC11.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot\\Thermopot_VC13.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot\\Thermopot_VC19.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot\\Thermopot_VC27.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot\\Thermopot_VC35.thy"
+      ],
+      "finalcheck_status": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot\\VerificationStatus.txt",
+      "finalcheck_report": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot\\VerificationReport.txt",
+      "finalcheck_log": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Thermopot\\final-check.log",
+      "counterexample_theories": [
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch1\\ThermopotOpenCounterexamplesFinal1.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch10\\ThermopotOpenCounterexamplesFinal10.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch11\\ThermopotOpenCounterexamplesFinal11.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch12\\ThermopotOpenCounterexamplesFinal12.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch13\\ThermopotOpenCounterexamplesFinal13.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch14\\ThermopotOpenCounterexamplesFinal14.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch15\\ThermopotOpenCounterexamplesFinal15.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch16\\ThermopotOpenCounterexamplesFinal16.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch17\\ThermopotOpenCounterexamplesFinal17.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch18\\ThermopotOpenCounterexamplesFinal18.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch19\\ThermopotOpenCounterexamplesFinal19.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch2\\ThermopotOpenCounterexamplesFinal2.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch20\\ThermopotOpenCounterexamplesFinal20.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch21\\ThermopotOpenCounterexamplesFinal21.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch22\\ThermopotOpenCounterexamplesFinal22.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch3\\ThermopotOpenCounterexamplesFinal3.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch4\\ThermopotOpenCounterexamplesFinal4.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch5\\ThermopotOpenCounterexamplesFinal5.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch6\\ThermopotOpenCounterexamplesFinal6.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch7\\ThermopotOpenCounterexamplesFinal7.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch8\\ThermopotOpenCounterexamplesFinal8.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\batch9\\ThermopotOpenCounterexamplesFinal9.thy"
+      ],
+      "counterexample_log": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\Thermopot\\verified-final\\thermopot-witness.log",
+      "exact_snapshots": {
+        "r1": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\work\\snapshots\\Thermopot\\exact\\r1.mv.db",
+        "r2": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\work\\snapshots\\Thermopot\\exact\\r2.mv.db"
+      }
+    },
+    "WaterHeater": {
+      "original": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\original\\WaterHeater.rcs",
+      "mutations": {
+        "M1": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M1.rcs",
+        "M2": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M2.rcs",
+        "M3": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M3.rcs",
+        "M4": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M4.rcs",
+        "M5": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M5.rcs",
+        "M6": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M6.rcs",
+        "M7": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M7.rcs",
+        "M8": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M8.rcs",
+        "M9": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M9.rcs",
+        "M10": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M10.rcs",
+        "M11": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\WaterHeater\\mutations\\M11.rcs"
+      },
+      "baseline_directory": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\WaterHeater",
+      "accepted_thy_files": [
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\WaterHeater\\WaterHeater_VC45.thy"
+      ],
+      "finalcheck_status": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\WaterHeater\\VerificationStatus.txt",
+      "finalcheck_report": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\WaterHeater\\VerificationReport.txt",
+      "finalcheck_log": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\WaterHeater\\final-check.log",
+      "counterexample_theories": [
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch1\\WaterHeaterOpenCounterexamplesFinal1.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch10\\WaterHeaterOpenCounterexamplesFinal10.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch11\\WaterHeaterOpenCounterexamplesFinal11.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch12\\WaterHeaterOpenCounterexamplesFinal12.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch13\\WaterHeaterOpenCounterexamplesFinal13.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch2\\WaterHeaterOpenCounterexamplesFinal2.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch3\\WaterHeaterOpenCounterexamplesFinal3.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch4\\WaterHeaterOpenCounterexamplesFinal4.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch5\\WaterHeaterOpenCounterexamplesFinal5.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch6\\WaterHeaterOpenCounterexamplesFinal6.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch7\\WaterHeaterOpenCounterexamplesFinal7.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch8\\WaterHeaterOpenCounterexamplesFinal8.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\batch9\\WaterHeaterOpenCounterexamplesFinal9.thy"
+      ],
+      "counterexample_log": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\counterexamples\\WaterHeater\\verified-final\\waterheater-witness.log",
+      "exact_snapshots": {
+        "r1": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\work\\snapshots\\WaterHeater\\exact\\r1.mv.db",
+        "r2": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\work\\snapshots\\WaterHeater\\exact\\r2.mv.db"
+      }
+    },
+    "Microgrid": {
+      "original": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\original\\Microgrid.rcs",
+      "mutations": {
+        "M1": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M1.rcs",
+        "M2": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M2.rcs",
+        "M3": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M3.rcs",
+        "M4": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M4.rcs",
+        "M5": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M5.rcs",
+        "M6": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M6.rcs",
+        "M7": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M7.rcs",
+        "M8": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M8.rcs",
+        "M9": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M9.rcs",
+        "M10": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M10.rcs",
+        "M11": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\Microgrid\\mutations\\M11.rcs"
+      },
+      "baseline_directory": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid",
+      "accepted_thy_files": [
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC10.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC13.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC16.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC22.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC37.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC38.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC39.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC40.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC41.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC44.thy",
+        "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\Microgrid_VC49.thy"
+      ],
+      "finalcheck_status": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\VerificationStatus.txt",
+      "finalcheck_report": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\VerificationReport.txt",
+      "finalcheck_log": "D:\\Reflex-case-studies\\experiments\\rq4\\work\\baseline\\Microgrid\\final-check.log",
+      "counterexample_theories": [],
+      "counterexample_log": null,
+      "exact_snapshots": {
+        "r1": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\work\\snapshots\\Microgrid\\exact\\r1.mv.db",
+        "r2": "D:\\Reflex-case-studies\\experiments\\rq2-rq3-balanced\\work\\snapshots\\Microgrid\\exact\\r2.mv.db"
+      }
+    }
+  }
+}
